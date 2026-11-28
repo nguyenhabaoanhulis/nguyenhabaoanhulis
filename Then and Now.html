@@ -1,0 +1,881 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Then and Now</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: "Xưa & Nay" family album. Home = a before/after photo you can drag to compare 1980s and today,
+   then two mode cards (an old photo album for Flashcard, a smartphone for the Test) and a strip of polaroids.
+   Flashcard front = sepia polaroid (THEN), back = modern jade screen (NOW). Quiz items = old ration coupons (tem phiếu); the score is a red rubber stamp. */
+:root{
+  --bg:#F3EADB; --grain:rgba(90,60,30,.06); --surface:#FFFBF3; --soft:#EADCC4;
+  --ink:#2E2219; --muted:#6B5A4B; --line:#2E2219;
+  --sepia:#8C5A35; --sepia-soft:#E6D2B2; --jade:#1F6F68; --jade-ink:#FFFFFF; --red:#B83A2B; --red-ink:#FFFFFF; --gold:#E3A33A;
+  --ok:#1E7A4A; --ok-bg:#DDF1E3; --bad:#B83A2B; --bad-bg:#F8E1DC; --warn:#8A5A00; --warn-bg:#FBEBC8;
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-hand:"Patrick Hand","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1611; --grain:rgba(255,230,200,.035); --surface:#26201A; --soft:#352C23;
+  --ink:#F3E9DA; --muted:#BFAE98; --line:#8A7660;
+  --sepia:#C98E5C; --sepia-soft:#4A3A2B; --jade:#2A8A81; --jade-ink:#F4FBFA; --red:#E0614F; --red-ink:#1B0D09; --gold:#F0B958;
+  --ok:#5BD08F; --ok-bg:#16301F; --bad:#FF8573; --bad-bg:#3B1C17; --warn:#FFC766; --warn-bg:#3A2B12;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1611; --grain:rgba(255,230,200,.035); --surface:#26201A; --soft:#352C23;
+  --ink:#F3E9DA; --muted:#BFAE98; --line:#8A7660;
+  --sepia:#C98E5C; --sepia-soft:#4A3A2B; --jade:#2A8A81; --jade-ink:#F4FBFA; --red:#E0614F; --red-ink:#1B0D09; --gold:#F0B958;
+  --ok:#5BD08F; --ok-bg:#16301F; --bad:#FF8573; --bad-bg:#3B1C17; --warn:#FFC766; --warn-bg:#3A2B12;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--grain) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--grain) 0 1px,transparent 1px 7px);
+  color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1020px;margin:0 auto;padding-block:22px 44px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);background:var(--surface);
+  border-radius:10px;padding:10px 16px;font-weight:600;box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn.primary{background:var(--gold);color:#2E2219}
+.btn.teal{background:var(--jade);color:var(--jade-ink)}
+.btn.coral{background:var(--red);color:var(--red-ink)}
+
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h2{font-size:clamp(24px,3.8vw,32px);flex:1;min-width:0}
+.home-btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.counter{font-family:var(--f-hand);font-size:22px;background:var(--gold);color:#2E2219;border-radius:6px;padding:0 12px;transform:rotate(-2deg);font-variant-numeric:tabular-nums}
+
+/* ---------- HOME ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.hero-text{display:grid;gap:12px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sepia)}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--sepia)}
+.hero h1 span{color:var(--jade)}
+.hero p{margin:0;color:var(--muted);max-width:46ch;font-size:16.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
+.compare-wrap{background:var(--surface);border:2px solid var(--line);padding:12px 12px 10px;box-shadow:6px 6px 0 var(--line);transform:rotate(1deg)}
+.compare{position:relative;aspect-ratio:600/340;overflow:hidden;--x:50%;touch-action:pan-y}
+.compare svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.compare .then{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#FFFBF3;box-shadow:0 0 0 1.5px #2E2219;pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#E3A33A;border:2.5px solid #2E2219;display:grid;place-items:center;font-weight:800;color:#2E2219;font-size:15px}
+.compare .lab{position:absolute;top:10px;font-family:var(--f-display);font-weight:800;font-size:clamp(13px,2vw,17px);padding:2px 10px;border:2px solid #2E2219;pointer-events:none}
+.compare .lab.l{left:10px;background:#E6D2B2;color:#2E2219}
+.compare .lab.r{right:10px;background:#1F6F68;color:#fff}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare-cap{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-family:var(--f-hand);font-size:18px;color:#6B5A4B}
+:root[data-theme="dark"] .compare-cap{color:var(--muted)}
+
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:40px 0 14px}
+.sec-title h2{font-size:clamp(22px,3.2vw,28px)}
+.sec-title p{margin:0;color:var(--muted);font-size:15px}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding:18px;border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);transition:transform .2s,box-shadow .2s;position:relative}
+.mode:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--line)}
+.mode:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.mode.m-then{background:var(--sepia-soft)}
+.mode.m-now{background:var(--jade);color:var(--jade-ink);border-color:var(--line)}
+.mode svg{width:150px;height:auto;display:block}
+.mode .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.mode h3{font-size:clamp(26px,3.4vw,32px);margin:4px 0 6px}
+.mode p{margin:0;font-size:14.5px;opacity:.9}
+.mode .go{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;padding:6px 14px;border:2px solid currentColor;border-radius:999px}
+.mode.m-then .go{background:var(--sepia);color:#FFFBF3;border-color:var(--sepia)}
+.mode.m-now .go{background:var(--gold);color:#2E2219;border-color:var(--gold)}
+
+.snaps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.snap{all:unset;box-sizing:border-box;cursor:pointer;background:#FFFBF3;padding:8px 8px 6px;border:1px solid rgba(46,34,25,.25);box-shadow:0 6px 14px rgba(46,34,25,.18);transform:rotate(var(--r));transition:transform .2s;display:grid;gap:4px;justify-items:center;text-align:center;color:#2E2219}
+.snap:hover{transform:rotate(0) translateY(-4px) scale(1.04)}
+.snap:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.snap svg{width:100%;height:auto;aspect-ratio:1;display:block}
+.snap b{font-family:var(--f-hand);font-size:18px;font-weight:400;line-height:1.1}
+.snap small{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8C5A35}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:16px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#FFFBF3;color:#2E2219;padding:7px 7px 5px;border:1px solid rgba(46,34,25,.3);box-shadow:0 5px 12px rgba(46,34,25,.18);display:grid;gap:5px;text-align:center;transform:rotate(var(--r,0deg));transition:transform .2s}
+.tile:nth-child(3n+1){--r:-2deg} .tile:nth-child(3n+2){--r:1.5deg} .tile:nth-child(4n){--r:-1deg}
+.tile:hover{transform:rotate(0) translateY(-4px) scale(1.04)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.tile svg{aspect-ratio:1;height:auto;border:1.5px solid #2E2219}
+.tile b{font-family:var(--f-hand);font-size:17px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.tile.ph b{color:#8C5A35}
+.wchip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:500}
+.wchip:hover{background:var(--gold);color:#2E2219}
+.wchip.ph{border-style:dashed}
+
+/* ---------- FLASHCARDS ---------- */
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:var(--surface);padding:7px 14px;font-weight:600;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.trail{position:relative;height:44px;margin:0 14px 18px}
+.trail::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:linear-gradient(90deg,var(--sepia),var(--jade));border-radius:99px;opacity:.35}
+.trail-fill{position:absolute;left:0;top:20px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--sepia),var(--jade));transition:width .35s ease;max-width:100%}
+.trail .pin{position:absolute;top:22px;transform:translate(-50%,-100%);transition:left .35s ease;width:28px;height:28px;color:var(--red)}
+.trail .flag{display:none}
+.trail .yr{position:absolute;top:28px;font-family:var(--f-hand);font-size:16px;color:var(--muted)}
+.trail .yr.a{left:-6px} .trail .yr.b{right:-6px}
+
+.card-wrap{perspective:1400px;max-width:600px;margin:0 auto;height:clamp(470px,64vh,530px)}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.card.noanim{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--line);box-shadow:7px 7px 0 var(--line);padding:18px 22px;display:flex;flex-direction:column}
+.front{background:#FFFBF3;color:#2E2219;align-items:center;text-align:center}
+.front .photo{margin-top:auto;width:min(58%,220px);aspect-ratio:1;background:#FFFBF3;border:2px solid #2E2219;padding:6px;display:grid;place-items:center;position:relative}
+.front .photo::before,.front .photo::after{content:"";position:absolute;width:22px;height:22px;border:3px solid #2E2219}
+.front .photo::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.front .photo::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EADCC4;color:#2E2219}
+.face-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+.no{font-family:var(--f-hand);font-size:18px;line-height:1.3;background:var(--gold);color:#2E2219;padding:0 9px;transform:rotate(3deg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.f-pic{width:100%;height:100%}
+.f-pic svg,.q-pic svg,.tile svg{display:block;width:100%;height:100%}
+.f-word{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,6.4vw,46px);line-height:1.1;margin-top:18px;overflow-wrap:anywhere}
+.f-ipa{color:#6B5A4B;font-size:18px;margin-top:6px}
+.speak{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border:2px solid #2E2219;background:#E3A33A;color:#2E2219;border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+.speak svg{width:18px;height:18px}
+.f-hint{margin-top:auto;font-family:var(--f-hand);font-size:18px;color:#6B5A4B}
+.back{background:var(--jade);color:var(--jade-ink);transform:rotateY(180deg);overflow-y:auto;gap:12px}
+.b-lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.85}
+.b-word{font-size:16px;opacity:.9;margin-top:2px}
+.b-mean{font-family:var(--f-display);font-weight:800;font-size:clamp(25px,5vw,35px);line-height:1.18;color:#FFD889;text-wrap:balance}
+.b-box{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:10px 14px}
+.b-box p{margin:0}
+.b-box b{color:#FFD889}
+.b-box .vi{font-family:var(--f-hand);font-size:19px;opacity:.95}
+
+.fc-controls{max-width:600px;margin:26px auto 0;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row .btn{flex:1 1 130px}
+.mark{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.key-tip{text-align:center;font-family:var(--f-hand);font-size:18px;color:var(--muted);margin:2px 0 0}
+.status{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.status.known{background:#DDF1E3;color:#1E7A4A}
+.status.learning{background:#FBEBC8;color:#8A5A00}
+
+.done{max-width:640px;margin:8px auto 0;background:var(--surface);border:2px solid var(--line);box-shadow:7px 7px 0 var(--line);padding:28px 24px;text-align:center;display:grid;gap:14px;justify-items:center}
+.done h3{font-size:clamp(26px,4.4vw,36px)}
+.done p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{padding:12px 6px;background:var(--soft);border-radius:10px}
+.stat b{display:block;font-family:var(--f-display);font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat:nth-child(1) b{color:var(--ok)} .stat:nth-child(2) b{color:var(--warn)}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.done .row{width:100%}
+.done .row .btn{flex:1 1 200px}
+
+/* ---------- QUIZ ---------- */
+.q-intro{background:var(--surface);border:2px solid var(--line);padding:14px 18px;margin-bottom:20px;display:grid;gap:4px}
+.q-intro p{margin:0;font-size:15px;color:var(--muted)}
+.q-intro strong{color:var(--ink)}
+.q-group{font-family:var(--f-display);font-size:21px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.q-group:first-of-type{margin-top:0}
+.q-group span{font-family:var(--f-body);font-size:13px;font-weight:600;color:var(--muted)}
+.q-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+/* ration-coupon look: perforated edge */
+.q{position:relative;background:var(--surface);border:2px dashed var(--line);padding:14px 16px 16px;display:grid;gap:10px;align-content:start;min-width:0;transition:background .3s;outline:5px solid var(--surface);outline-offset:-9px}
+.q-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1.5px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.q-pic{flex:none;width:58px;height:58px;border:2px solid var(--line);background:#FFFBF3;padding:2px}
+.q-word{font-family:var(--f-display);font-size:19px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.q-meta{font-size:12.5px;color:var(--muted)}
+.q-head .no{margin-left:auto;flex:none;font-size:16px}
+.q input{width:100%;font-family:var(--f-hand);font-size:21px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.q input::placeholder{color:var(--muted);opacity:.75}
+.q input:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 30%,transparent)}
+.q input:disabled{opacity:1}
+.q.ok{background:var(--ok-bg);outline-color:var(--ok-bg)} .q.bad{background:var(--bad-bg);outline-color:var(--bad-bg)}
+.q.ok input{border-color:var(--ok)} .q.bad input{border-color:var(--bad)}
+.verdict{justify-self:start;font-weight:700;font-size:12.5px;padding:2px 11px;border-radius:999px;color:var(--surface)}
+.q.ok .verdict{background:var(--ok)} .q.bad .verdict{background:var(--bad)}
+.exp{display:grid;gap:6px;font-size:14.5px}
+.exp p{margin:0}
+.exp .ans{font-weight:700}
+.exp .ex{color:var(--muted);font-size:14px}
+.exp .ex i{display:block;font-style:normal;font-family:var(--f-hand);font-size:17px}
+.exp b.hl{color:var(--jade)}
+
+.q-bar{position:sticky;bottom:0;margin-top:22px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5}
+.q-bar-in{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(40,25,15,.25)}
+.q-prog{flex:1 1 180px;min-width:0;display:grid;gap:6px}
+.q-prog span{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sepia),var(--gold),var(--jade));border-radius:999px;transition:width .25s}
+.q-bar .btn{border-color:var(--bg);box-shadow:none}
+.confirm{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.confirm .btn{padding:7px 14px}
+
+.score{background:var(--surface);border:2px solid var(--line);box-shadow:7px 7px 0 var(--line);padding:24px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center}
+.entry{width:160px;height:120px;border:4px double var(--red);border-radius:12px;color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);animation:stampin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stampin{from{transform:rotate(-8deg) scale(1.8);opacity:0}}
+.entry small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.entry b{font-family:var(--f-display);font-size:38px;line-height:1.05;font-variant-numeric:tabular-nums}
+.entry em{font-style:normal;font-family:var(--f-hand);font-size:17px}
+.score h3{font-size:clamp(21px,3.4vw,29px)}
+.score p{margin:6px 0 0;color:var(--muted)}
+.score .row{grid-column:1/-1;justify-content:flex-start}
+.score .row .btn{flex:0 1 auto}
+.filters{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.filters button{border:none;background:var(--surface);padding:8px 14px;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.filters button:disabled{opacity:.45;cursor:default}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .snaps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .modes{grid-template-columns:1fr}
+  .mode{grid-template-columns:96px minmax(0,1fr)}
+  .mode svg{width:96px}
+  .score{grid-template-columns:1fr;text-align:center}
+  .entry{justify-self:center}
+  .score .row{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="kicker">Tiếng Anh 9 · Unit 6</span>
+      <h1>Vietnamese Lifestyle: <em>Then</em> &amp; <span>Now</span></h1>
+      <p>Lối sống người Việt xưa và nay: từ đại gia đình bốn thế hệ dưới mái ngói đến gia đình nhỏ trong căn hộ thành phố. Kéo thanh trượt trên bức ảnh để so sánh, rồi chọn một chế độ học bên dưới.</p>
+      <div class="meta"><span>43 từ vựng</span><span>9 cụm từ</span><span>52 thẻ có hình minh hoạ</span></div>
+    </div>
+    <figure class="compare-wrap" style="margin:0">
+      <div class="compare" id="compare">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Ngày nay: gia đình nhỏ ba người trong căn hộ chung cư, có điện thoại, máy tính và xe máy">
+          <rect width="600" height="340" fill="#CFE8E6"/>
+          <circle cx="520" cy="60" r="30" fill="#FFD889"/>
+          <g fill="#7FB5AF"><rect x="20" y="60" width="70" height="200"/><rect x="100" y="20" width="80" height="240"/><rect x="420" y="40" width="70" height="220"/><rect x="500" y="100" width="90" height="160"/></g>
+                    <g fill="#E8F6F4" opacity=".9">
+            <rect x="30" y="74" width="14" height="12"/><rect x="58" y="74" width="14" height="12"/><rect x="30" y="100" width="14" height="12"/><rect x="58" y="100" width="14" height="12"/><rect x="30" y="126" width="14" height="12"/><rect x="58" y="126" width="14" height="12"/>
+            <rect x="112" y="36" width="16" height="12"/><rect x="140" y="36" width="16" height="12"/><rect x="112" y="64" width="16" height="12"/><rect x="140" y="64" width="16" height="12"/><rect x="112" y="92" width="16" height="12"/><rect x="140" y="92" width="16" height="12"/><rect x="112" y="120" width="16" height="12"/><rect x="140" y="120" width="16" height="12"/>
+            <rect x="432" y="56" width="14" height="12"/><rect x="462" y="56" width="14" height="12"/><rect x="432" y="84" width="14" height="12"/><rect x="462" y="84" width="14" height="12"/><rect x="514" y="116" width="16" height="12"/><rect x="548" y="116" width="16" height="12"/><rect x="514" y="144" width="16" height="12"/><rect x="548" y="144" width="16" height="12"/>
+          </g>
+          <rect x="190" y="70" width="220" height="190" fill="#F4EFE6" stroke="#2E2219" stroke-width="3"/>
+          <rect x="204" y="86" width="192" height="100" fill="#BFE3DF" stroke="#2E2219" stroke-width="2.5"/>
+          <path d="M300 86v100M204 136h192" stroke="#2E2219" stroke-width="2"/>
+          <rect x="0" y="260" width="600" height="80" fill="#A7B8B5"/>
+          <rect x="0" y="256" width="600" height="8" fill="#2E2219"/>
+          <rect x="226" y="214" width="150" height="10" fill="#1F6F68" stroke="#2E2219" stroke-width="2"/>
+          <path d="M240 224v32M362 224v32" stroke="#2E2219" stroke-width="4"/>
+          <g stroke="#2E2219" stroke-width="2.5">
+            <circle cx="236" cy="168" r="13" fill="#F1C7A1"/><path d="M220 212c0-22 7-32 16-32s16 10 16 32z" fill="#E0614F"/>
+            <circle cx="300" cy="172" r="11" fill="#F1C7A1"/><path d="M287 212c0-18 6-26 13-26s13 8 13 26z" fill="#E3A33A"/>
+            <circle cx="364" cy="166" r="13" fill="#F1C7A1"/><path d="M348 212c0-22 7-32 16-32s16 10 16 32z" fill="#1F6F68"/>
+          </g>
+          <path d="M226 160c0-10 6-16 12-16s12 6 12 14c-6-4-18-4-24 2z" fill="#2E2219"/><path d="M352 158c0-10 6-16 12-16s12 6 12 16c-6-6-18-6-24 0z" fill="#2E2219"/><path d="M290 166c0-8 5-12 10-12s10 4 10 12c-5-4-15-4-20 0z" fill="#2E2219"/>
+          <rect x="292" y="196" width="16" height="12" rx="2" fill="#2E2219"/><rect x="294" y="198" width="12" height="7" fill="#7FD3F5"/>
+          <rect x="338" y="198" width="30" height="16" fill="#2E2219"/><rect x="340" y="200" width="26" height="10" fill="#7FD3F5"/>
+          <g transform="translate(450 270)" stroke="#2E2219" stroke-width="2.5"><circle cx="0" cy="36" r="14" fill="#2E2219"/><circle cx="74" cy="36" r="14" fill="#2E2219"/><path d="M0 36c10-24 40-26 52-12l22 12" fill="none"/><path d="M14 20h40l8 16H8z" fill="#E0614F"/><path d="M58 8l8 28" fill="none"/><path d="M52 6h16" fill="none"/></g>
+          <g transform="translate(40 278)" stroke="#2E2219" stroke-width="2"><rect x="0" y="0" width="22" height="40" rx="4" fill="#2E2219"/><rect x="3" y="4" width="16" height="28" fill="#7FD3F5"/><path d="M5 12h12M5 18h8" stroke="#1F6F68"/></g>
+        </svg>
+        <svg class="then" viewBox="0 0 600 340" role="img" aria-label="Ngày xưa: đại gia đình bốn thế hệ ngồi ăn cơm trên chiếu trước ngôi nhà mái ngói, bên cạnh có khóm tre và chiếc xe đạp">
+          <rect width="600" height="340" fill="#EAD9BF"/>
+          <circle cx="90" cy="64" r="28" fill="#F3C77E"/>
+          <g fill="#9C8B5E"><path d="M480 250c-6-60 0-120 6-170 6 50 8 110 4 170z"/><path d="M510 250c-2-70 6-130 14-180 4 60 2 120-6 180z"/><path d="M540 250c0-50 4-100 12-140 4 40 2 90-4 140z"/></g>
+          <g fill="#7D8E55" opacity=".9"><ellipse cx="470" cy="100" rx="22" ry="8" transform="rotate(-30 470 100)"/><ellipse cx="530" cy="80" rx="24" ry="8" transform="rotate(20 530 80)"/><ellipse cx="560" cy="120" rx="20" ry="7" transform="rotate(-15 560 120)"/><ellipse cx="500" cy="140" rx="22" ry="7" transform="rotate(25 500 140)"/></g>
+          <path d="M110 90 300 40l190 50z" fill="#A4532F" stroke="#2E2219" stroke-width="3" stroke-linejoin="round"/>
+          <g stroke="#7A3A1F" stroke-width="2"><path d="M150 82 300 46M190 86 300 56M300 46l150 36M300 56l110 30"/></g>
+          <path d="M106 90h388" stroke="#2E2219" stroke-width="5"/>
+          <rect x="130" y="92" width="340" height="120" fill="#D9B98C" stroke="#2E2219" stroke-width="3"/>
+          <g stroke="#2E2219" stroke-width="2.5"><rect x="160" y="112" width="60" height="100" fill="#7A4E2D"/><rect x="270" y="112" width="60" height="100" fill="#7A4E2D"/><rect x="380" y="112" width="60" height="100" fill="#7A4E2D"/></g>
+          <path d="M190 112v100M300 112v100M410 112v100" stroke="#5A371E" stroke-width="2"/>
+          <rect y="212" width="600" height="128" fill="#CDB38A"/>
+          <path d="M0 212h600" stroke="#2E2219" stroke-width="3"/>
+          <path d="M150 250h300l20 60H130z" fill="#E7C98F" stroke="#2E2219" stroke-width="2.5"/>
+          <g stroke="#B88E52" stroke-width="2"><path d="M160 262h296M154 278h308M148 294h320"/></g>
+          <ellipse cx="300" cy="278" rx="46" ry="14" fill="#8C5A35" stroke="#2E2219" stroke-width="2.5"/>
+          <g fill="#FFFBF3" stroke="#2E2219" stroke-width="1.5"><circle cx="280" cy="272" r="6"/><circle cx="300" cy="270" r="6"/><circle cx="320" cy="272" r="6"/><ellipse cx="300" cy="282" rx="12" ry="5"/></g>
+          <g stroke="#2E2219" stroke-width="2.5">
+            <circle cx="176" cy="232" r="12" fill="#F1C7A1"/><path d="M160 276c0-24 7-34 16-34s16 10 16 34z" fill="#6B5A4B"/>
+            <circle cx="216" cy="236" r="11" fill="#F1C7A1"/><path d="M202 278c0-22 6-32 14-32s14 10 14 32z" fill="#8C5A35"/>
+            <circle cx="384" cy="234" r="12" fill="#F1C7A1"/><path d="M368 278c0-24 7-34 16-34s16 10 16 34z" fill="#3C5A6B"/>
+            <circle cx="424" cy="238" r="11" fill="#F1C7A1"/><path d="M410 280c0-22 6-32 14-32s14 10 14 32z" fill="#A4532F"/>
+            <circle cx="252" cy="304" r="9" fill="#F1C7A1"/><path d="M241 334c0-16 5-22 11-22s11 6 11 22z" fill="#B83A2B"/>
+            <circle cx="348" cy="304" r="9" fill="#F1C7A1"/><path d="M337 334c0-16 5-22 11-22s11 6 11 22z" fill="#3C6B4A"/>
+          </g>
+          <path d="M164 228c2-10 22-10 24 0z" fill="#FFFBF3" stroke="#2E2219" stroke-width="1.5"/>
+          <path d="M204 232c0-8 6-12 12-12s12 4 12 12c-6-4-18-4-24 0z" fill="#2E2219"/>
+          <path d="M372 230c0-10 6-14 12-14s12 4 12 14c-6-5-18-5-24 0z" fill="#2E2219"/>
+          <path d="M412 234c0-8 6-12 12-12s12 4 12 12c-6-4-18-4-24 0z" fill="#2E2219"/>
+          <g transform="translate(500 262)" stroke="#2E2219" stroke-width="3" fill="none"><circle cx="0" cy="40" r="20"/><circle cx="72" cy="40" r="20"/><path d="M0 40l22-30h36L72 40M22 10l16 30h20M58 10l-4-10h-10M22 10l-4-8h-8"/></g>
+          <g transform="translate(40 260)" stroke="#2E2219" stroke-width="2.5"><rect x="0" y="0" width="56" height="36" rx="4" fill="#8C5A35"/><circle cx="16" cy="18" r="10" fill="#E7C98F"/><path d="M34 10h14M34 18h14M34 26h14" stroke="#E7C98F"/><path d="M8 0l16-16" fill="none"/></g>
+        </svg>
+        <div class="bar" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2E2219" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></div></div>
+        <span class="lab l">XƯA · THEN</span><span class="lab r">NAY · NOW</span>
+        <input type="range" id="cmp" min="0" max="100" value="50" aria-label="Kéo để so sánh lối sống xưa và nay">
+      </div>
+      <figcaption class="compare-cap"><span>← Những năm 1980</span><span>Ngày nay →</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="sec-title"><h2>Chọn chế độ học</h2><p>Bấm vào một thẻ để mở chế độ đó.</p></div>
+  <div class="modes">
+    <button class="mode m-then" id="go-flash" aria-label="Mở chế độ Flashcard">
+      <svg viewBox="0 0 150 130" aria-hidden="true"><rect x="22" y="14" width="104" height="104" fill="#8C5A35" transform="rotate(-8 74 66)" stroke="#2E2219" stroke-width="2.5"/><rect x="26" y="10" width="104" height="104" fill="#FFFBF3" stroke="#2E2219" stroke-width="2.5" transform="rotate(5 78 62)"/><rect x="36" y="20" width="84" height="66" fill="#C9A47A" transform="rotate(5 78 62)" stroke="#2E2219" stroke-width="2"/><g transform="rotate(5 78 62)"><path d="M44 78l20-24 14 14 12-10 22 20z" fill="#8C5A35"/><circle cx="98" cy="36" r="8" fill="#F3C77E"/><text x="78" y="104" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="15" fill="#2E2219">1985</text></g></svg>
+      <span><span class="tag">Chế độ 1 · Album ảnh xưa</span><h3>Flashcard</h3><p>Lật thẻ để xem nghĩa, nghe phát âm, đọc câu ví dụ và mẹo ghi nhớ. Đánh dấu từ đã nhớ hoặc chưa nhớ.</p><span class="go">Mở album →</span></span>
+    </button>
+    <button class="mode m-now" id="go-quiz" aria-label="Mở chế độ Kiểm tra">
+      <svg viewBox="0 0 150 130" aria-hidden="true"><rect x="45" y="4" width="62" height="122" rx="12" fill="#2E2219"/><rect x="50" y="14" width="52" height="98" rx="4" fill="#FFFBF3"/><rect x="66" y="8" width="20" height="3" rx="1.5" fill="#6B5A4B"/><g stroke="#1F6F68" stroke-width="3" stroke-linecap="round"><path d="M57 30h24"/><path d="M57 52h30"/><path d="M57 74h20"/><path d="M57 96h28"/></g><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M86 28l4 4 7-8" stroke="#1E7A4A"/><path d="M90 50l4 4 7-8" stroke="#1E7A4A"/><path d="M84 72l6 6M90 72l-6 6" stroke="#B83A2B"/></g><circle cx="76" cy="118" r="3" fill="#6B5A4B"/><path d="M112 34l10-6M114 48h12M112 62l10 6" stroke="#E3A33A" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><span class="tag">Chế độ 2 · Màn hình hôm nay</span><h3>Kiểm tra</h3><p>Điền nghĩa tiếng Việt cho cả 52 từ và cụm từ. Nộp bài để xem đáp án, giải thích và câu ví dụ.</p><span class="go">Làm bài →</span></span>
+    </button>
+  </div>
+
+  <div class="sec-title"><h2>Album từ vựng</h2><p>52 tấm ảnh · bấm vào một tấm để mở thẻ của từ đó.</p></div>
+  <div class="gallery" id="all-words" aria-label="Tất cả từ vựng"></div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section id="flash" hidden>
+  <div class="topbar">
+    <button class="btn home-btn" data-home>← Về trang chính</button>
+    <h2>Flashcard</h2>
+    <span class="counter" id="fc-counter">1 / 52</span>
+  </div>
+
+  <div id="fc-play">
+    <div class="fc-tools">
+      <div class="seg" role="group" aria-label="Chọn bộ thẻ">
+        <button id="set-all" aria-pressed="true">Tất cả (52)</button>
+        <button id="set-word" aria-pressed="false">Từ vựng (43)</button>
+        <button id="set-phrase" aria-pressed="false">Cụm từ (9)</button>
+      </div>
+      <button class="btn" id="fc-shuffle" style="padding:7px 14px">Trộn thẻ</button>
+    </div>
+    <div class="trail" aria-hidden="true">
+      <div class="trail-fill" id="fc-fill"></div>
+      <span class="yr a">Xưa</span><span class="yr b">Nay</span>
+      <svg class="flag" viewBox="0 0 24 24"></svg>
+      <svg class="pin" id="fc-pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Lật thẻ">
+        <div class="face front">
+          <div class="face-top"><span class="chip" id="f-pos"></span><span id="f-status"></span><span class="no" id="f-num"></span></div>
+          <div class="photo"><div class="f-pic" id="f-pic" aria-hidden="true"></div></div>
+          <div class="f-word" id="f-word"></div>
+          <div class="f-ipa" id="f-ipa"></div>
+          <button class="speak" id="f-speak" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            Nghe phát âm
+          </button>
+          <div class="f-hint">Bấm vào thẻ hoặc phím Space để xem nghĩa</div>
+        </div>
+        <div class="face back">
+          <div class="face-top"><span class="b-lab">Nghĩa tiếng Việt</span><span class="no" id="b-num"></span></div>
+          <div><div class="b-word" id="b-word"></div><div class="b-mean" id="b-mean"></div></div>
+          <div class="b-box"><div class="b-lab">Ví dụ</div><p id="b-ex"></p><p class="vi" id="b-exvi"></p></div>
+          <div class="b-box"><div class="b-lab">Ghi nhớ</div><p id="b-tip"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <div class="mark">
+        <button class="btn coral" id="fc-again">Chưa nhớ</button>
+        <button class="btn teal" id="fc-know">Đã nhớ</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="fc-prev">← Thẻ trước</button>
+        <button class="btn primary" id="fc-flip">Lật thẻ</button>
+        <button class="btn" id="fc-next">Thẻ sau →</button>
+      </div>
+      <div class="row"><button class="btn" id="fc-finish">Kết thúc lượt học</button></div>
+      <p class="key-tip">Phím tắt: ← → để chuyển thẻ, Space để lật. Trên điện thoại có thể vuốt trái hoặc phải.</p>
+    </div>
+  </div>
+
+  <div class="done" id="fc-done" hidden>
+    <svg width="80" height="70" viewBox="0 0 80 70" aria-hidden="true"><rect x="6" y="6" width="68" height="58" fill="#FFFBF3" stroke="#2E2219" stroke-width="2.5" transform="rotate(-4 40 35)"/><rect x="14" y="12" width="52" height="36" fill="#C9A47A" transform="rotate(-4 40 35)"/><path d="M26 30l8 8 18-18" stroke="#1F6F68" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(-4 40 35)"/></svg>
+    <h3>Bạn đã lật hết album!</h3>
+    <p id="fc-done-msg"></p>
+    <div class="stats">
+      <div class="stat"><b id="st-known">0</b><span>Đã nhớ</span></div>
+      <div class="stat"><b id="st-learn">0</b><span>Chưa nhớ</span></div>
+      <div class="stat"><b id="st-none">0</b><span>Chưa đánh dấu</span></div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="fc-review">Ôn lại thẻ chưa nhớ</button>
+      <button class="btn" id="fc-restart">Học lại từ đầu</button>
+      <button class="btn coral" id="fc-to-quiz">Làm bài kiểm tra</button>
+      <button class="btn home-btn" data-home>← Về trang chính</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" hidden>
+  <div class="topbar">
+    <button class="btn home-btn" data-home>← Về trang chính</button>
+    <h2>Kiểm tra từ vựng</h2>
+    <span class="counter">52 câu</span>
+  </div>
+
+  <div class="score" id="q-score" hidden>
+    <div class="entry"><small>Đã kiểm tra</small><b id="q-pts">0/52</b><em id="q-grade"></em></div>
+    <div><h3 id="q-title"></h3><p id="q-msg"></p></div>
+    <div class="row">
+      <div class="filters" role="group" aria-label="Lọc kết quả">
+        <button id="flt-all" aria-pressed="true">Tất cả</button>
+        <button id="flt-bad" aria-pressed="false">Chỉ câu sai</button>
+      </div>
+      <button class="btn primary" id="q-review">Ôn từ sai bằng flashcard</button>
+      <button class="btn" id="q-retry">Làm lại bài</button>
+      <button class="btn home-btn" data-home>← Về trang chính</button>
+    </div>
+  </div>
+
+  <div class="q-intro" id="q-intro">
+    <p><strong>Cách làm:</strong> gõ nghĩa tiếng Việt của từng từ hoặc cụm từ. Gõ có dấu là tốt nhất, gõ không dấu vẫn được chấm. Nhấn Enter để sang ô tiếp theo.</p>
+    <p>Điền xong, bấm <strong>Nộp bài</strong> để xem đáp án, giải thích và câu ví dụ cho từng từ.</p>
+  </div>
+
+  <h3 class="q-group">A. Từ vựng <span>43 từ</span></h3>
+  <ol class="q-list" id="q-list-w"></ol>
+  <h3 class="q-group" style="margin-top:28px">B. Cụm từ <span>9 cụm</span></h3>
+  <ol class="q-list" id="q-list-p"></ol>
+
+  <div class="q-bar">
+    <div class="q-bar-in">
+      <div class="q-prog"><span id="q-count">Đã điền 0/52</span><div class="bar"><i id="q-bar"></i></div></div>
+      <button class="btn primary" id="q-submit">Nộp bài</button>
+      <div class="confirm" id="q-confirm" hidden>
+        <span id="q-confirm-msg"></span>
+        <button class="btn primary" id="q-submit-anyway">Vẫn nộp bài</button>
+        <button class="btn" id="q-keep">Điền tiếp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const WORDS = [
+ {w:"conflict",ipa:"/ˈkɑːnflɪkt/",pos:"n/v",vi:"Xung đột, mâu thuẫn",acc:["sự xung đột","sự mâu thuẫn","bất đồng","sự bất đồng","tranh chấp","va chạm"],ex:"There are sometimes conflicts between parents and teenagers about screen time.",exVi:"Đôi khi bố mẹ và con tuổi teen có mâu thuẫn về thời gian dùng thiết bị điện tử.",tip:"conflict between A and B. Danh từ nhấn âm 1 (CON-flict), động từ nhấn âm 2 (con-FLICT)."},
+ {w:"democratic",ipa:"/ˌdeməˈkrætɪk/",pos:"adj",vi:"Thuộc dân chủ",acc:["dân chủ","mang tính dân chủ","có tính dân chủ","một cách dân chủ"],ex:"Modern families are more democratic: children can share their opinions.",exVi:"Gia đình hiện đại dân chủ hơn: con cái được nêu ý kiến của mình.",tip:"Họ từ: democracy (n) → democratic (adj). Trọng âm rơi vào âm thứ ba: dem-o-CRAT-ic."},
+ {w:"democracy",ipa:"/dɪˈmɑːkrəsi/",pos:"n",vi:"Nền dân chủ",acc:["chế độ dân chủ","sự dân chủ","dân chủ","tính dân chủ"],ex:"There is more democracy in Vietnamese families today than in the past.",exVi:"Ngày nay trong các gia đình Việt Nam có nhiều dân chủ hơn so với trước kia.",tip:"Chú ý trọng âm: de-MOC-ra-cy (âm thứ hai), khác với democratic."},
+ {w:"depend",ipa:"/dɪˈpend/",pos:"v",vi:"Phụ thuộc",acc:["dựa vào","lệ thuộc","tùy thuộc","tuỳ thuộc","phụ thuộc vào","dựa dẫm"],ex:"Young children depend on their parents for almost everything.",exVi:"Trẻ nhỏ phụ thuộc vào bố mẹ trong hầu hết mọi việc.",tip:"Luôn đi với on/upon: depend on sb/sth. Câu hay dùng: It depends! (Còn tùy!)"},
+ {w:"dependence",ipa:"/dɪˈpendəns/",pos:"n",vi:"Sự phụ thuộc",acc:["sự lệ thuộc","sự dựa dẫm","phụ thuộc","sự phụ thuộc vào"],ex:"Teenagers' dependence on smartphones worries many parents.",exVi:"Sự phụ thuộc của thanh thiếu niên vào điện thoại thông minh khiến nhiều bố mẹ lo lắng.",tip:"depend (v) + -ence → dependence (n). Đi với on: dependence on sth. Trái nghĩa: independence."},
+ {w:"dependent",ipa:"/dɪˈpendənt/",pos:"adj",vi:"Phụ thuộc",acc:["lệ thuộc","dựa dẫm","phải dựa vào","phụ thuộc vào","lệ thuộc vào"],ex:"In the past, women were often dependent on their husbands.",exVi:"Ngày xưa, phụ nữ thường phụ thuộc vào chồng.",tip:"be dependent on sb/sth. Đuôi -ent là tính từ, đuôi -ence là danh từ."},
+ {w:"different",ipa:"/ˈdɪfrənt/",pos:"adj",vi:"Khác nhau",acc:["khác","khác biệt","không giống","không giống nhau"],ex:"Life in the 1980s was very different from life today.",exVi:"Cuộc sống những năm 1980 rất khác với cuộc sống ngày nay.",tip:"be different from sth (khác với cái gì)."},
+ {w:"difference",ipa:"/ˈdɪfrəns/",pos:"n",vi:"Sự khác biệt",acc:["điểm khác biệt","sự khác nhau","khác biệt","điểm khác nhau","sự khác"],ex:"What is the biggest difference between your life and your grandparents' life?",exVi:"Điểm khác biệt lớn nhất giữa cuộc sống của bạn và của ông bà là gì?",tip:"the difference between A and B. Cụm: make a difference (tạo ra sự khác biệt)."},
+ {w:"differ",ipa:"/ˈdɪfər/",pos:"v",vi:"Khác biệt",acc:["khác","khác nhau","không giống","không giống nhau","khác với"],ex:"Teenagers' lifestyles differ from those of their parents.",exVi:"Lối sống của thanh thiếu niên khác với lối sống của bố mẹ các em.",tip:"differ from sth (khác với). Họ từ: differ (v) – different (adj) – difference (n)."},
+ {w:"dye",ipa:"/daɪ/",pos:"v",vi:"Nhuộm",acc:["nhuộm màu","nhuộm tóc"],ex:"Some teenagers dye their hair blue or pink.",exVi:"Một số bạn trẻ nhuộm tóc màu xanh hoặc màu hồng.",tip:"Phát âm giống die (chết) nhưng nghĩa khác hẳn! Chia: dye – dyed – dyeing."},
+ {w:"extended",ipa:"/ɪkˈstendɪd/",pos:"adj",vi:"Nhiều thế hệ (trong gia đình)",acc:["nhiều thế hệ","mở rộng","được mở rộng","nhiều đời"],ex:"Living in an extended household, I learnt a lot from my grandparents.",exVi:"Sống trong một gia đình nhiều thế hệ, tôi học được nhiều điều từ ông bà.",tip:"extend là kéo dài, mở rộng. Khi nói về gia đình, extended nghĩa là có nhiều thế hệ sống chung."},
+ {w:"extended family",ipa:"/ɪkˌstendɪd ˈfæməli/",pos:"np",vi:"Đại gia đình, gia đình nhiều thế hệ",acc:["đại gia đình","gia đình nhiều thế hệ","gia đình lớn","gia đình mở rộng","gia đình đông người"],ex:"In the past, three or four generations lived together in an extended family.",exVi:"Ngày xưa, ba bốn thế hệ cùng sống trong một đại gia đình.",tip:"Trái nghĩa: nuclear family (gia đình hai thế hệ, chỉ gồm bố mẹ và con)."},
+ {w:"family-oriented",ipa:"/ˌfæməli ˈɔːrientɪd/",pos:"adj",vi:"Hướng về, coi trọng gia đình",acc:["coi trọng gia đình","hướng về gia đình","đề cao gia đình","quý trọng gia đình","yêu gia đình","chú trọng gia đình","hướng gia đình"],ex:"Vietnamese people are very family-oriented.",exVi:"Người Việt Nam rất coi trọng gia đình.",tip:"-oriented nghĩa là hướng về: family-oriented, career-oriented (coi trọng sự nghiệp)."},
+ {w:"family values",ipa:"/ˌfæməli ˈvæljuːz/",pos:"np",vi:"Các giá trị gia đình",acc:["giá trị gia đình","những giá trị gia đình","giá trị của gia đình"],ex:"Respect for older people is one of our traditional family values.",exVi:"Kính trọng người lớn tuổi là một trong những giá trị gia đình truyền thống của chúng ta.",tip:"value là giá trị. Thường dùng số nhiều: family values."},
+ {w:"free",ipa:"/friː/",pos:"adj",vi:"Tự do",acc:["được tự do","miễn phí","rảnh","rảnh rỗi"],ex:"Teenagers today feel free to choose their own hobbies.",exVi:"Thanh thiếu niên ngày nay thấy được tự do chọn sở thích riêng.",tip:"free còn nghĩa là miễn phí (free tickets) và rảnh (free time). feel free to do sth = cứ tự nhiên làm gì."},
+ {w:"freedom",ipa:"/ˈfriːdəm/",pos:"n",vi:"Sự tự do",acc:["tự do","quyền tự do","nền tự do"],ex:"Young people today have more freedom than their parents did.",exVi:"Giới trẻ ngày nay có nhiều tự do hơn bố mẹ họ ngày trước.",tip:"free + -dom (hậu tố tạo danh từ). Tương tự: king → kingdom."},
+ {w:"gap",ipa:"/ɡæp/",pos:"n",vi:"Khoảng cách",acc:["khoảng trống","chỗ trống","sự chênh lệch","khoảng hở","lỗ hổng","sự cách biệt"],ex:"We need to close the gap between living standards in rural and urban areas.",exVi:"Chúng ta cần thu hẹp khoảng cách về mức sống giữa nông thôn và thành thị.",tip:"Cụm hay gặp: generation gap, close/narrow the gap (thu hẹp khoảng cách)."},
+ {w:"generation",ipa:"/ˌdʒenəˈreɪʃn/",pos:"n",vi:"Thế hệ",acc:["đời","lớp người","thế hệ người"],ex:"My family has three generations: my grandparents, my parents and me.",exVi:"Gia đình tôi có ba thế hệ: ông bà, bố mẹ và tôi.",tip:"Khoảng cách giữa hai thế hệ thường là 25–30 năm."},
+ {w:"generational",ipa:"/ˌdʒenəˈreɪʃənl/",pos:"adj",vi:"Thuộc thế hệ",acc:["giữa các thế hệ","của thế hệ","về thế hệ","liên thế hệ","thuộc về thế hệ"],ex:"Generational differences can cause conflicts in a family.",exVi:"Sự khác biệt giữa các thế hệ có thể gây ra mâu thuẫn trong gia đình.",tip:"generation (n) + -al → generational (adj)."},
+ {w:"generation gap",ipa:"/ˌdʒenəˈreɪʃn ɡæp/",pos:"np",vi:"Khoảng cách thế hệ",acc:["khoảng cách giữa các thế hệ","sự khác biệt thế hệ","hố ngăn cách thế hệ","khoảng cách giữa hai thế hệ"],ex:"The generation gap is clear when grandparents and teenagers talk about music.",exVi:"Khoảng cách thế hệ thể hiện rõ khi ông bà và các bạn tuổi teen nói chuyện về âm nhạc.",tip:"generation (thế hệ) + gap (khoảng cách)."},
+ {w:"household",ipa:"/ˈhaʊshəʊld/",pos:"n",vi:"Hộ gia đình",acc:["gia đình","hộ","hộ dân","các thành viên trong gia đình","người trong nhà","nhà"],ex:"In the past, a household often had more than eight people.",exVi:"Ngày xưa, một hộ gia đình thường có hơn tám người.",tip:"house (nhà) + hold (chứa): tất cả những người sống chung một nhà. household chores = việc nhà."},
+ {w:"independent",ipa:"/ˌɪndɪˈpendənt/",pos:"adj",vi:"Độc lập",acc:["tự lập","không phụ thuộc","tự chủ"],ex:"Teenagers want to be more independent from their parents.",exVi:"Thanh thiếu niên muốn độc lập hơn với bố mẹ.",tip:"in- (không) + dependent (phụ thuộc). Cụm: be independent of/from sb."},
+ {w:"independence",ipa:"/ˌɪndɪˈpendəns/",pos:"n",vi:"Sự độc lập",acc:["độc lập","nền độc lập","tính độc lập","sự tự lập","tính tự lập"],ex:"Studying abroad gives young people more independence.",exVi:"Đi du học giúp người trẻ có thêm sự độc lập.",tip:"Bản Tuyên ngôn Độc lập (2/9/1945) trong tiếng Anh là the Declaration of Independence."},
+ {w:"lifestyle",ipa:"/ˈlaɪfstaɪl/",pos:"n",vi:"Lối sống",acc:["cách sống","phong cách sống","nếp sống"],ex:"The lifestyle of Vietnamese people has changed a lot over the last 50 years.",exVi:"Lối sống của người Việt Nam đã thay đổi rất nhiều trong 50 năm qua.",tip:"life (cuộc sống) + style (phong cách). Cụm: a healthy lifestyle (lối sống lành mạnh)."},
+ {w:"living condition",hw:"living conditions",ipa:"/ˈlɪvɪŋ kənˈdɪʃn/",pos:"np",vi:"Điều kiện sống",acc:["điều kiện sinh hoạt","hoàn cảnh sống","các điều kiện sống","điều kiện sống của người dân"],ex:"Living conditions in the countryside have improved a lot.",exVi:"Điều kiện sống ở nông thôn đã được cải thiện rất nhiều.",tip:"Thường dùng ở số nhiều: living conditions."},
+ {w:"living standard",hw:"living standards",ipa:"/ˈlɪvɪŋ ˈstændərd/",pos:"np",vi:"Mức sống",acc:["tiêu chuẩn sống","mức sống của người dân","chất lượng sống","chất lượng cuộc sống"],ex:"Living standards in Viet Nam are much higher now than in the 1980s.",exVi:"Mức sống ở Việt Nam bây giờ cao hơn nhiều so với những năm 1980.",tip:"Cũng có thể nói: standard of living. Mức sống cao: high living standards."},
+ {w:"memorise",ipa:"/ˈmeməraɪz/",pos:"v",vi:"Ghi nhớ",acc:["học thuộc","nhớ","học thuộc lòng","thuộc lòng","nhớ kĩ","nhớ kỹ"],ex:"In the past, students had to memorise long texts.",exVi:"Ngày xưa, học sinh phải học thuộc lòng những bài văn dài.",tip:"memory (trí nhớ) → memorise. Tiếng Anh – Mỹ viết memorize."},
+ {w:"monk",ipa:"/mʌŋk/",pos:"n",vi:"Nhà sư",acc:["sư","thầy tu","sư thầy","tu sĩ","thầy chùa","hoà thượng","hòa thượng","nhà tu hành","sư cụ"],ex:"In the past, some children learnt to read and write with monks at the pagoda.",exVi:"Ngày xưa, một số trẻ em học đọc, học viết với các nhà sư ở chùa.",tip:"monk là nhà sư. Ngôi chùa trong tiếng Anh là pagoda."},
+ {w:"necessary",ipa:"/ˈnesəseri/",pos:"adj",vi:"Cần thiết",acc:["thiết yếu","cần","quan trọng","rất cần"],ex:"A smartphone is now necessary for many students.",exVi:"Điện thoại thông minh giờ đây cần thiết với nhiều học sinh.",tip:"It is necessary (for sb) to do sth. Chính tả: 1 chữ c, 2 chữ s (ne-ce-ss-ary)."},
+ {w:"negative",ipa:"/ˈneɡətɪv/",pos:"adj",vi:"Tiêu cực",acc:["xấu","có hại","bất lợi","phủ định","âm","không tốt"],ex:"Spending too much time online can have negative effects on teenagers.",exVi:"Dành quá nhiều thời gian trên mạng có thể gây ảnh hưởng tiêu cực đến thanh thiếu niên.",tip:"Trái nghĩa: positive. Cụm: negative effect/impact (tác động tiêu cực)."},
+ {w:"nuclear",ipa:"/ˈnjuːkliər/",pos:"adj",vi:"Hai thế hệ (trong một gia đình)",acc:["hai thế hệ","hạt nhân","gia đình hạt nhân","gia đình hai thế hệ","gia đình nhỏ"],ex:"Nowadays, most families in cities are nuclear families.",exVi:"Ngày nay, hầu hết các gia đình ở thành phố là gia đình hai thế hệ.",tip:"Nghĩa gốc: hạt nhân. nuclear family là gia đình chỉ gồm bố mẹ và con cái."},
+ {w:"opportunity",ipa:"/ˌɑːpərˈtuːnəti/",pos:"n",vi:"Cơ hội",acc:["dịp","thời cơ","cơ may"],ex:"Young people today have more opportunities to study abroad.",exVi:"Giới trẻ ngày nay có nhiều cơ hội đi du học hơn.",tip:"an opportunity to do sth. Gần nghĩa: chance."},
+ {w:"personal",ipa:"/ˈpɜːrsənl/",pos:"adj",vi:"Cá nhân, riêng tư",acc:["riêng","của riêng","thuộc cá nhân","riêng tư cá nhân","thuộc về cá nhân"],ex:"Teenagers don't like their parents reading their personal messages.",exVi:"Thanh thiếu niên không thích bố mẹ đọc tin nhắn riêng tư của mình.",tip:"person (người) + -al. Cụm: personal opinion (ý kiến cá nhân)."},
+ {w:"popularity",ipa:"/ˌpɑːpjuˈlærəti/",pos:"n",vi:"Sự phổ biến",acc:["sự nổi tiếng","sự ưa chuộng","độ phổ biến","sự được yêu thích","tính phổ biến","phổ biến","sự được ưa chuộng"],ex:"The popularity of online shopping is growing fast.",exVi:"Sự phổ biến của mua sắm trực tuyến đang tăng nhanh.",tip:"popular (phổ biến, được ưa chuộng) + -ity → popularity."},
+ {w:"positive",ipa:"/ˈpɑːzətɪv/",pos:"adj",vi:"Tích cực",acc:["lạc quan","tốt","có lợi","khả quan","dương"],ex:"Technology has many positive effects on our lives.",exVi:"Công nghệ có nhiều ảnh hưởng tích cực đến cuộc sống của chúng ta.",tip:"Trái nghĩa: negative. Cụm: positive attitude (thái độ tích cực)."},
+ {w:"privacy",ipa:"/ˈpraɪvəsi/",pos:"n",vi:"Sự riêng tư",acc:["riêng tư","quyền riêng tư","sự kín đáo","đời tư","không gian riêng"],ex:"Teenagers in nuclear families often have more privacy.",exVi:"Thanh thiếu niên trong gia đình hai thế hệ thường có nhiều sự riêng tư hơn.",tip:"private (riêng tư) → privacy. Trong gia đình đông người thì khó có privacy."},
+ {w:"reflect",ipa:"/rɪˈflekt/",pos:"v",vi:"Phản ánh, phản chiếu",acc:["phản ảnh","thể hiện","phản chiếu lại","cho thấy"],ex:"The way people dress reflects changes in their lifestyle.",exVi:"Cách mọi người ăn mặc phản ánh những thay đổi trong lối sống.",tip:"Danh từ: reflection. The lake reflects the mountains = Mặt hồ phản chiếu núi."},
+ {w:"replace",ipa:"/rɪˈpleɪs/",pos:"v",vi:"Thay thế",acc:["thay","thế chỗ","thay cho","thế vào","thay vào"],ex:"Smartphones have replaced letters as the main way to keep in touch.",exVi:"Điện thoại thông minh đã thay thế thư tay làm cách chính để giữ liên lạc.",tip:"replace A with B (thay A bằng B). re- (lại) + place (đặt)."},
+ {w:"trend",ipa:"/trend/",pos:"n",vi:"Xu hướng",acc:["khuynh hướng","trào lưu","xu thế","mốt"],ex:"Living in a nuclear family is a growing trend in Viet Nam.",exVi:"Sống trong gia đình hai thế hệ là xu hướng ngày càng phổ biến ở Việt Nam.",tip:"Tính từ: trendy (hợp mốt). Cụm: follow a trend (chạy theo xu hướng)."},
+ {w:"various",ipa:"/ˈværiəs/",pos:"adj",vi:"Đa dạng, nhiều",acc:["khác nhau","nhiều loại","phong phú","đủ loại","nhiều kiểu","nhiều khác nhau"],ex:"Students can now learn in various ways, such as online or in class.",exVi:"Học sinh giờ có thể học bằng nhiều cách khác nhau, như học trực tuyến hay trên lớp.",tip:"Họ từ: vary (v) – various (adj) – variety (n)."},
+ {w:"variety",ipa:"/vəˈraɪəti/",pos:"n",vi:"Sự đa dạng",acc:["đa dạng","sự phong phú","nhiều loại","tính đa dạng","sự khác nhau"],ex:"Supermarkets today sell a wide variety of food.",exVi:"Siêu thị ngày nay bán rất nhiều loại thực phẩm đa dạng.",tip:"a variety of + danh từ số nhiều = nhiều loại..."},
+ {w:"vary",ipa:"/ˈveri/",pos:"v",vi:"Thay đổi, dao động",acc:["khác nhau","biến đổi","đổi khác","dao động","thay đổi khác nhau","biến động"],ex:"Family sizes vary from region to region.",exVi:"Quy mô gia đình thay đổi tùy theo từng vùng.",tip:"vary from A to B. Đừng nhầm với very (rất)."},
+ {w:"western",ipa:"/ˈwestən/",pos:"adj",vi:"Thuộc phương Tây",acc:["phương tây","của phương tây","kiểu phương tây","tây","theo phương tây"],ex:"Western fast food is popular among young people in Viet Nam.",exVi:"Đồ ăn nhanh phương Tây được giới trẻ Việt Nam ưa chuộng.",tip:"west (phía tây) → western. Trái nghĩa: eastern (thuộc phương Đông)."},
+ {w:"depend on sb/sth",hw:"depend on",ipa:"/dɪˈpend ɒn/",pos:"phrase",ph:1,vi:"Phụ thuộc vào ai/cái gì",acc:["phụ thuộc vào","dựa vào","lệ thuộc vào","tùy thuộc vào","tuỳ thuộc vào","phụ thuộc vào ai","dựa dẫm vào"],ex:"Many young adults still depend on their parents for money.",exVi:"Nhiều người trẻ vẫn phụ thuộc vào bố mẹ về tiền bạc.",tip:"Có thể dùng upon thay cho on (trang trọng hơn): depend upon."},
+ {w:"pursue one's own interest",hw:"pursue their own interests",ipa:"/pərˈsuː wʌnz əʊn ˈɪntrəst/",pos:"phrase",ph:1,vi:"Theo đuổi sở thích riêng",acc:["theo đuổi sở thích","theo đuổi đam mê riêng","theo đuổi sở thích của mình","theo đuổi đam mê","theo đuổi sở thích cá nhân","theo đuổi niềm đam mê"],ex:"Teenagers today are free to pursue their own interests.",exVi:"Thanh thiếu niên ngày nay được tự do theo đuổi sở thích riêng.",tip:"pursue = theo đuổi. one's đổi theo chủ ngữ: my, his, her, their..."},
+ {w:"go abroad",hw:"went abroad",ipa:"/ɡəʊ əˈbrɔːd/",pos:"phrase",ph:1,vi:"Đi nước ngoài",acc:["ra nước ngoài","xuất ngoại","đi ngoại quốc","sang nước ngoài"],ex:"My uncle went abroad to work in Japan.",exVi:"Chú tôi ra nước ngoài làm việc ở Nhật Bản.",tip:"abroad là trạng từ nên KHÔNG dùng to: nói go abroad, không nói go to abroad."},
+ {w:"study abroad",ipa:"/ˈstʌdi əˈbrɔːd/",pos:"phrase",ph:1,vi:"Đi du học",acc:["du học","học ở nước ngoài","đi học nước ngoài","học nước ngoài"],ex:"More and more Vietnamese students study abroad.",exVi:"Ngày càng nhiều học sinh, sinh viên Việt Nam đi du học.",tip:"Du học sinh: international student hoặc overseas student."},
+ {w:"take notes",hw:"took notes",ipa:"/teɪk nəʊts/",pos:"phrase",ph:1,vi:"Ghi chép",acc:["ghi chú","ghi bài","chép bài","ghi lại","ghi chép bài"],ex:"In the past, students took notes by hand; now some use tablets.",exVi:"Ngày xưa, học sinh ghi chép bằng tay; giờ một số bạn dùng máy tính bảng.",tip:"take notes = ghi lại những ý chính khi nghe giảng hoặc đọc."},
+ {w:"give up",hw:"gave up",ipa:"/ɡɪv ʌp/",pos:"phr v",ph:1,vi:"Bỏ cuộc, từ bỏ",acc:["bỏ","đầu hàng","bỏ dở","bỏ cuộc","từ bỏ"],ex:"My grandfather gave up smoking when he was 50.",exVi:"Ông tôi bỏ thuốc lá khi 50 tuổi.",tip:"give up + V-ing: give up smoking (bỏ hút thuốc). Don't give up! = Đừng bỏ cuộc!"},
+ {w:"play an important role/part in sth",hw:"play an important role",ipa:"/pleɪ ən ɪmˈpɔːrtənt rəʊl/",pos:"phrase",ph:1,vi:"Đóng vai trò quan trọng trong việc gì",acc:["đóng vai trò quan trọng","giữ vai trò quan trọng","có vai trò quan trọng","đóng vai trò quan trọng trong","giữ vai trò quan trọng trong"],ex:"Grandparents play an important role in raising children in extended families.",exVi:"Ông bà đóng vai trò quan trọng trong việc nuôi dạy con cháu ở các gia đình nhiều thế hệ.",tip:"role = part = vai trò. play a role in + danh từ / V-ing."},
+ {w:"provide sb with sth",hw:"provides",ipa:"/prəˈvaɪd ... wɪð .../",pos:"phrase",ph:1,vi:"Cung cấp cho ai cái gì",acc:["cung cấp cho","cung cấp","đem lại cho","mang lại cho","cung cấp cho ai","cung cấp cho ai đó cái gì"],ex:"The school provides students with free textbooks.",exVi:"Nhà trường cung cấp sách giáo khoa miễn phí cho học sinh.",tip:"Sau provide là NGƯỜI thì dùng with: provide sb with sth."},
+ {w:"provide sth to/for sb",hw:"provided",ipa:"/prəˈvaɪd ... tuː / fɔːr .../",pos:"phrase",ph:1,vi:"Cung cấp cái gì cho ai",acc:["cung cấp cho","cung cấp","đem lại cho","mang lại cho","cung cấp cái gì","cung cấp cho ai"],ex:"The village provided clean water for every household.",exVi:"Làng đã cung cấp nước sạch cho mọi hộ gia đình.",tip:"Sau provide là VẬT thì dùng to/for trước người: provide sth to/for sb. Cùng nghĩa với provide sb with sth."}
+];
+/* ---------- HÌNH MINH HOẠ SVG cho từng từ (không dùng emoji) ---------- */
+const C={k:"#2E2219",sk:"#F1C7A1",br:"#8C5A35",tan:"#E6D2B2",wall:"#D9B98C",red:"#B83A2B",roof:"#A4532F",jade:"#1F6F68",gold:"#E3A33A",sky:"#CFE8E6",cream:"#FFFBF3",mint:"#BFE3DF",coral:"#E0614F",grey:"#A7B8B5",white:"#EFEAE0",pink:"#F28FB0",blue:"#7FD3F5",leaf:"#6E9C5A",sand:"#EAD9BF",navy:"#3C5A6B",purple:"#8E6BB8"};
+const st=(w=2.2)=>`stroke="${C.k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const f1=v=>Math.round(v*10)/10;
+const bg=c=>`<rect width="100" height="100" fill="${c}"/>`;
+const ground=(y,c)=>`<path d="M0 ${y}H100V100H0z" fill="${c}"/><path d="M0 ${y}H100" ${st(2)}/>`;
+function per(x,y,h,shirt,o={}){
+  const r=h*.17, top=y-h*.62, hy=top-r*.8, sw=h*.27;
+  const arm=(dx,ex,ey)=>`<path d="M${f1(x+dx)} ${f1(top+h*.12)}L${ex} ${ey}" stroke="${C.k}" stroke-width="${f1(h*.12)}" stroke-linecap="round"/><path d="M${f1(x+dx)} ${f1(top+h*.12)}L${ex} ${ey}" stroke="${shirt}" stroke-width="${f1(h*.07)}" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${f1(h*.055)}" fill="${C.sk}" ${st(1.3)}/>`;
+  let s=`<path d="M${f1(x-sw)} ${y}C${f1(x-sw)} ${f1(y-h*.42)} ${f1(x-sw*.5)} ${f1(top)} ${x} ${f1(top)}C${f1(x+sw*.5)} ${f1(top)} ${f1(x+sw)} ${f1(y-h*.42)} ${f1(x+sw)} ${y}Z" fill="${shirt}" ${st(2)}/>`;
+  if(o.long) s+=`<path d="M${f1(x-r*1.08)} ${f1(hy)}V${f1(hy+r*1.6)}H${f1(x+r*1.08)}V${f1(hy)}z" fill="${o.hair||C.k}" ${st(1.3)}/>`;
+  s+=`<circle cx="${x}" cy="${f1(hy)}" r="${f1(r)}" fill="${C.sk}" ${st(2)}/>`;
+  if(o.hair!=="none") s+=`<path d="M${f1(x-r)} ${f1(hy+r*.1)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x+r)} ${f1(hy+r*.1)}C${f1(x+r*.4)} ${f1(hy-r*.35)} ${f1(x-r*.4)} ${f1(hy-r*.35)} ${f1(x-r)} ${f1(hy+r*.1)}Z" fill="${o.hair||C.k}" ${st(1.3)}/>`;
+  const e=r*.36, my=hy+r*.5, m=o.mood||"happy";
+  s+=`<circle cx="${f1(x-e)}" cy="${f1(hy+r*.12)}" r="${f1(r*.11)}" fill="${C.k}"/><circle cx="${f1(x+e)}" cy="${f1(hy+r*.12)}" r="${f1(r*.11)}" fill="${C.k}"/>`;
+  if(m==="sad") s+=`<path d="M${f1(x-r*.3)} ${f1(my+r*.15)}Q${x} ${f1(my-r*.12)} ${f1(x+r*.3)} ${f1(my+r*.15)}" fill="none" ${st(1.3)}/>`;
+  else if(m==="angry") s+=`<path d="M${f1(x-r*.3)} ${f1(my+r*.05)}H${f1(x+r*.3)}M${f1(x-e-r*.22)} ${f1(hy-r*.22)}L${f1(x-e+r*.18)} ${f1(hy-r*.02)}M${f1(x+e+r*.22)} ${f1(hy-r*.22)}L${f1(x+e-r*.18)} ${f1(hy-r*.02)}" ${st(1.3)}/>`;
+  else s+=`<path d="M${f1(x-r*.3)} ${f1(my)}Q${x} ${f1(my+r*.32)} ${f1(x+r*.3)} ${f1(my)}" fill="none" ${st(1.3)}/>`;
+  if(o.al) s+=arm(-sw*.55,o.al[0],o.al[1]);
+  if(o.ar) s+=arm(sw*.55,o.ar[0],o.ar[1]);
+  if(o.cap) s+=`<path d="M${f1(x-r*1.4)} ${f1(hy-r*.7)}L${x} ${f1(hy-r*1.25)}L${f1(x+r*1.4)} ${f1(hy-r*.7)}L${x} ${f1(hy-r*.15)}z" fill="${C.k}"/><path d="M${f1(x+r*1.2)} ${f1(hy-r*.75)}v${f1(r*.9)}" stroke="${C.gold}" stroke-width="1.5"/>`;
+  return s;
+}
+const phone=(x,y,s=1)=>`<rect x="${x}" y="${y}" width="${10*s}" height="${17*s}" rx="${2*s}" fill="${C.k}"/><rect x="${x+1.5*s}" y="${y+2*s}" width="${7*s}" height="${12*s}" fill="${C.blue}"/>`;
+const radio=(x,y,s=1)=>`<path d="M${x+5*s} ${y}L${x+13*s} ${y-9*s}" ${st(1.6)}/><rect x="${x}" y="${y}" width="${22*s}" height="${14*s}" rx="${2*s}" fill="${C.br}" ${st(1.8)}/><circle cx="${x+7*s}" cy="${y+7*s}" r="${4*s}" fill="${C.tan}" ${st(1.3)}/><path d="M${x+14*s} ${y+4*s}h${5*s}M${x+14*s} ${y+7*s}h${5*s}M${x+14*s} ${y+10*s}h${5*s}" ${st(1.2)}/>`;
+const oldHouse=(x,y,w)=>{const h=w*.5;return `<path d="M${f1(x-w*.08)} ${f1(y-h)}L${f1(x+w/2)} ${f1(y-h-w*.32)}L${f1(x+w*1.08)} ${f1(y-h)}z" fill="${C.roof}" ${st(2)}/><rect x="${x}" y="${f1(y-h)}" width="${w}" height="${f1(h)}" fill="${C.wall}" ${st(2)}/><rect x="${f1(x+w*.4)}" y="${f1(y-h*.7)}" width="${f1(w*.2)}" height="${f1(h*.7)}" fill="${C.br}" ${st(1.5)}/>`};
+const apt=(x,y,w,h,c=C.grey)=>{let s=`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}" ${st(2)}/>`;for(let r=y-h+5;r<y-8;r+=9)for(let cx=x+4;cx<x+w-6;cx+=9)s+=`<rect x="${cx}" y="${r}" width="5" height="5" fill="${C.cream}"/>`;return s};
+const letter=(x,y,w)=>{const h=w*.65;return `<rect x="${x}" y="${y}" width="${w}" height="${f1(h)}" fill="${C.cream}" ${st(2)}/><path d="M${x} ${y}L${f1(x+w/2)} ${f1(y+h*.55)}L${x+w} ${y}" fill="none" ${st(1.8)}/>`};
+const arrow=(x1,y1,x2,y2,c=C.red,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),L=7;return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2} ${y2}L${f1(x2-L*Math.cos(a-.55))} ${f1(y2-L*Math.sin(a-.55))}M${x2} ${y2}L${f1(x2-L*Math.cos(a+.55))} ${f1(y2-L*Math.sin(a+.55))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`};
+const heart=(x,y,s,c=C.red)=>`<path d="M${x} ${f1(y+6*s)}C${f1(x-10*s)} ${f1(y-1*s)} ${f1(x-5*s)} ${f1(y-8*s)} ${x} ${f1(y-3*s)}C${f1(x+5*s)} ${f1(y-8*s)} ${f1(x+10*s)} ${f1(y-1*s)} ${x} ${f1(y+6*s)}Z" fill="${c}" ${st(1.6)}/>`;
+const check=(x,y,s=1,c=C.jade)=>`<path d="M${x-5*s} ${y}L${f1(x-1.5*s)} ${y+4*s}L${x+6*s} ${y-5*s}" fill="none" stroke="${c}" stroke-width="${3*s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const star=(x,y,r,c=C.gold)=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?"L":"M")+f1(x+rr*Math.cos(a))+" "+f1(y+rr*Math.sin(a));}return `<path d="${p}z" fill="${c}" ${st(1.4)}/>`};
+const plane=(x,y,s=1,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-12 0L10 -2Q14 0 10 2L-12 0zM-2 -1L-8 -10H-4L4 -1zM-2 1L-8 10H-4L4 1zM-11 0L-14 -5H-11L-8 0z" fill="${C.cream}" ${st(1.4)}/></g>`;
+const globe=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.blue}" ${st(2)}/><path d="M${f1(x-r*.7)} ${f1(y-r*.3)}c${f1(r*.3)} ${f1(-r*.4)} ${f1(r*.6)} ${f1(-r*.1)} ${f1(r*.7)} ${f1(r*.2)}s${f1(-r*.2)} ${f1(r*.5)} ${f1(-r*.5)} ${f1(r*.4)}s${f1(-r*.4)} ${f1(-r*.3)} ${f1(-r*.2)} ${f1(-r*.6)}zM${f1(x+r*.2)} ${f1(y+r*.3)}c${f1(r*.3)} ${f1(-r*.2)} ${f1(r*.5)} 0 ${f1(r*.45)} ${f1(r*.3)}s${f1(-r*.4)} ${f1(r*.2)} ${f1(-r*.45)} ${f1(-r*.3)}z" fill="${C.leaf}"/>`;
+const book=(x,y,w,c=C.jade)=>`<path d="M${x} ${y}h${w}v${f1(w*1.25)}h-${w}z" fill="${c}" ${st(1.8)}/><path d="M${f1(x+w*.15)} ${y}v${f1(w*1.25)}" ${st(1.2)}/><rect x="${f1(x+w*.3)}" y="${f1(y+w*.25)}" width="${f1(w*.55)}" height="${f1(w*.22)}" fill="${C.cream}"/>`;
+const bulb=(x,y,s=1)=>`<path d="M${x} ${y-14*s}v${6*s}" ${st(1.4)}/><circle cx="${x}" cy="${y}" r="${7*s}" fill="#FFE07A" ${st(1.6)}/><rect x="${x-3*s}" y="${y+6*s}" width="${6*s}" height="${4*s}" fill="${C.grey}" ${st(1.2)}/><path d="M${x-12*s} ${y-6*s}l-4 -3M${x+12*s} ${y-6*s}l4 -3M${x-14*s} ${y+2*s}h-4M${x+14*s} ${y+2*s}h4" stroke="${C.gold}" stroke-width="2" stroke-linecap="round"/>`;
+const cloud=(x,y,s=1,c=C.grey)=>`<path d="M${x-14*s} ${y}a7 7 0 0 1 ${3*s} ${-12*s}a9 9 0 0 1 ${16*s} ${-3*s}a7 7 0 0 1 ${11*s} ${8*s}a6 6 0 0 1 ${-2*s} ${7*s}z" fill="${c}" ${st(1.8)}/>`;
+const bird=(x,y,s=1,c=C.gold)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="${c}" ${st(1.4)}/><circle cx="6" cy="-4" r="4" fill="${c}" ${st(1.4)}/><path d="M9.5 -4l4 1-4 1.5z" fill="${C.coral}" ${st(1)}/><circle cx="7" cy="-5" r=".9" fill="${C.k}"/><path d="M-2 -1l-6 -9 9 5z" fill="${c}" ${st(1.2)}/></g>`;
+const W=(bgc,inner)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${bg(bgc)}${inner}</svg>`;
+
+const ILL={
+"conflict":()=>W(C.sand, ground(88,C.tan)+per(26,88,54,C.br,{mood:"angry",ar:[42,52]})+per(74,88,54,C.jade,{mood:"angry",al:[58,52]})+`<path d="M52 12L42 32H51L44 50L62 26H52L58 12z" fill="${C.gold}" ${st(2)}/>`),
+"democratic":()=>W(C.cream, `<rect x="14" y="10" width="20" height="13" rx="4" fill="${C.white}" ${st(1.6)}/><rect x="40" y="6" width="20" height="13" rx="4" fill="${C.white}" ${st(1.6)}/><rect x="66" y="10" width="20" height="13" rx="4" fill="${C.white}" ${st(1.6)}/><path d="M20 23l-2 5 6-5M46 19l-2 5 6-5M72 23l-2 5 6-5" fill="${C.white}" ${st(1.4)}/>`+per(24,78,40,C.navy,{hair:C.white,ar:[34,38]})+per(50,74,40,C.coral,{long:true,ar:[60,34]})+per(76,78,34,C.gold,{al:[66,40]})+`<ellipse cx="50" cy="82" rx="44" ry="10" fill="${C.br}" ${st(2)}/>`),
+"democracy":()=>W(C.sky, `<rect x="40" y="14" width="22" height="28" fill="${C.cream}" ${st(1.8)} transform="rotate(-8 51 28)"/>`+check(51,27,1.2,C.jade)+`<rect x="24" y="44" width="52" height="42" rx="3" fill="${C.cream}" ${st(2.2)}/><rect x="36" y="44" width="28" height="5" fill="${C.k}"/>`+star(50,68,10,C.red)+`<path d="M18 86h64" ${st(2.5)}/>`),
+"depend":()=>W(C.mint, `<rect x="47" y="10" width="6" height="74" fill="${C.wall}" ${st(1.8)}/><path d="M50 82C34 74 66 66 50 58S34 42 50 34 66 18 52 12" fill="none" stroke="${C.leaf}" stroke-width="3.5" stroke-linecap="round"/>`+[[40,74,-30],[60,62,30],[40,50,-30],[60,38,30],[44,24,-20]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="${C.leaf}" ${st(1.3)} transform="rotate(${r} ${x} ${y})"/>`).join("")+`<path d="M34 82h32l-4 14H38z" fill="${C.roof}" ${st(2)}/>`),
+"dependence":()=>W(C.sand, per(34,94,62,C.coral,{mood:"sad",ar:[56,56]})+phone(54,40,1.3)+`<g fill="none" stroke="${C.grey}" stroke-width="2.5">`+[0,1,2,3,4].map(i=>`<ellipse cx="${f1(34+i*5.5)}" cy="${f1(74-i*3.2)}" rx="3.4" ry="2.2" transform="rotate(-30 ${f1(34+i*5.5)} ${f1(74-i*3.2)})"/>`).join("")+`</g><path d="M50 30l6 6M58 26l2 8M66 30l-3 6" stroke="${C.red}" stroke-width="2" stroke-linecap="round"/>`),
+"dependent":()=>W(C.sky, `<path d="M0 80Q50 70 100 84" stroke="${C.br}" stroke-width="5" fill="none"/><ellipse cx="42" cy="78" rx="22" ry="9" fill="${C.br}" ${st(2)}/><path d="M24 76q18 8 36 0" stroke="${C.wall}" stroke-width="2" fill="none"/><circle cx="42" cy="66" r="9" fill="#FFE07A" ${st(1.8)}/><path d="M42 60l10-6-6 10z" fill="${C.coral}" ${st(1.3)}/><circle cx="40" cy="64" r="1.2" fill="${C.k}"/>`+bird(70,36,1.8,C.jade)+`<path d="M56 46q-3 4 0 7" stroke="${C.pink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+"different":()=>W(C.sand, ground(84,C.tan)+oldHouse(5,84,32)+apt(66,84,28,58)+`<path d="M46 46h12M46 56h12" stroke="${C.red}" stroke-width="3.5" stroke-linecap="round"/><path d="M56 40L48 62" stroke="${C.red}" stroke-width="3.5" stroke-linecap="round"/>`),
+"difference":()=>W(C.cream, [8,54].map((x,i)=>`<rect x="${x}" y="24" width="38" height="46" fill="${C.sky}" ${st(2)}/><path d="M${x} 58h38v12H${x}z" fill="${C.leaf}"/><rect x="${x+8}" y="42" width="5" height="16" fill="${C.br}"/><circle cx="${x+10}" cy="40" r="8" fill="${C.leaf}" ${st(1.5)}/>`+(i?`<circle cx="${x+28}" cy="34" r="5" fill="${C.gold}" ${st(1.4)}/>`:"")).join("")+`<circle cx="82" cy="34" r="10" fill="none" stroke="${C.red}" stroke-width="3"/><path d="M38 86h24" ${st(2)}/><text x="50" y="16" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="12" fill="${C.k}">1 ≠ 2</text>`),
+"differ":()=>W(C.mint, `<path d="M42 100L46 62L14 22H30L50 52L70 22H86L54 62L58 100z" fill="${C.grey}" ${st(2)}/><path d="M50 96V70M40 44L28 30M60 44L72 30" stroke="${C.cream}" stroke-width="2.5" stroke-dasharray="4 4"/>`+arrow(24,16,14,6,C.roof,3)+arrow(76,16,86,6,C.jade,3)+`<rect x="2" y="30" width="16" height="10" fill="${C.roof}" ${st(1.4)}/><rect x="82" y="30" width="16" height="10" fill="${C.jade}" ${st(1.4)}/>`),
+"dye":()=>W(C.sky, per(40,100,82,C.jade,{long:true,hair:C.pink})+`<path d="M24 26c4-8 12-12 18-10" stroke="${C.purple}" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="70" y="44" width="18" height="30" rx="3" fill="${C.purple}" ${st(2)}/><rect x="74" y="36" width="10" height="8" fill="${C.k}"/><path d="M70 56h18" stroke="${C.cream}" stroke-width="3"/><path d="M62 22L76 34" stroke="${C.br}" stroke-width="3.5" stroke-linecap="round"/><path d="M58 18l6 0 0 6z" fill="${C.pink}" ${st(1.3)}/><circle cx="64" cy="32" r="2.2" fill="${C.pink}"/>`),
+"extended":()=>W(C.sand, `<path d="M50 24L28 50M50 24L72 50M28 50L14 76M28 50L38 76M72 50L62 76M72 50L86 76" ${st(2)}/>`+[[50,22,C.white],[28,50,C.k],[72,50,C.k],[14,78,C.k],[38,78,C.k],[62,78,C.k],[86,78,C.k]].map(([x,y,h],i)=>`<circle cx="${x}" cy="${y}" r="${i?(i<3?8:7):9}" fill="${C.sk}" ${st(1.8)}/><path d="M${x-7} ${y-1}a7 7 0 0 1 14 0c-4-3-10-3-14 0z" fill="${h}" ${st(1)}/>`).join("")+`<path d="M4 92h92" stroke="${C.roof}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`),
+"extended family":()=>W(C.sand, oldHouse(14,62,72)+ground(70,C.tan)+per(14,96,40,C.br,{hair:C.white})+per(31,96,44,C.navy,{hair:C.white})+per(50,96,48,C.jade)+per(68,96,46,C.coral,{long:true})+per(85,96,30,C.gold)),
+"family-oriented":()=>W(C.cream, `<circle cx="40" cy="60" r="28" fill="${C.white}" ${st(2.2)}/><circle cx="40" cy="60" r="22" fill="none" stroke="${C.tan}" stroke-width="2"/><path d="M40 60L58 40L44 64z" fill="${C.red}" ${st(1.4)}/><path d="M40 60L22 80L36 56z" fill="${C.grey}" ${st(1.4)}/><circle cx="40" cy="60" r="3" fill="${C.k}"/>`+arrow(62,36,74,24,C.red,2.5)+`<path d="M70 22L84 10L98 22z" fill="${C.roof}" ${st(1.8)}/><rect x="73" y="22" width="22" height="16" fill="${C.wall}" ${st(1.8)}/>`+heart(84,29,.55)),
+"family values":()=>W(C.mint, `<path d="M8 46L50 12L92 46z" fill="${C.roof}" ${st(2.2)}/><rect x="16" y="46" width="68" height="46" fill="${C.cream}" ${st(2.2)}/>`+heart(50,66,2.2)+star(24,30,6)+star(76,30,6)+star(50,26,5)),
+"free":()=>W(C.sky, `<path d="M14 92h46M18 92V52a19 19 0 0 1 38 0v40" fill="none" ${st(2.2)}/><path d="M25 92V44M33 92V36M41 92V36M49 92V44" stroke="${C.k}" stroke-width="1.6"/><path d="M18 52h38" ${st(2)}/><path d="M56 60L74 54V82L56 88z" fill="none" stroke="${C.k}" stroke-width="1.8"/><circle cx="37" cy="30" r="3" fill="${C.gold}" ${st(1.3)}/>`+bird(76,28,1.6,C.gold)+`<path d="M60 44q4-6 8-4M56 36q3-5 7-4" stroke="${C.k}" stroke-width="1.5" fill="none" stroke-dasharray="2 3"/>`),
+"freedom":()=>W(C.sky, `<circle cx="82" cy="18" r="9" fill="#FFE07A" ${st(1.6)}/><path d="M0 82Q50 50 100 82V100H0z" fill="${C.leaf}" ${st(2)}/>`+per(50,74,44,C.coral,{al:[30,34],ar:[70,34]})+`<path d="M14 22l5 4 5-4M26 14l4 3 4-3M66 34l4 3 4-3" stroke="${C.k}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+"gap":()=>W(C.sky, `<path d="M0 46H38L34 100H0z" fill="${C.br}" ${st(2)}/><path d="M62 46H100V100H66z" fill="${C.br}" ${st(2)}/><path d="M0 46H38M62 46H100" stroke="${C.leaf}" stroke-width="5"/>`+arrow(46,34,36,34,C.red,3)+arrow(54,34,64,34,C.red,3)+`<path d="M46 34h8" stroke="${C.red}" stroke-width="3"/>`+per(18,46,26,C.jade)+per(82,46,26,C.gold,{long:true})),
+"generation":()=>W(C.cream, ground(90,C.tan)+per(20,90,54,C.navy,{hair:C.white})+per(50,90,60,C.jade)+per(80,90,36,C.gold)+[[20,10,"1"],[50,6,"2"],[80,32,"3"]].map(([x,y,t])=>`<circle cx="${x}" cy="${y+6}" r="7" fill="${C.red}" ${st(1.5)}/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="10" fill="#fff">${t}</text>`).join("")),
+"generational":()=>W(C.sand, [[6,"#C9A47A",C.white],[37,"#D8C7A6",C.k],[68,C.sky,C.k]].map(([x,f,h],i)=>`<rect x="${x}" y="22" width="27" height="38" fill="${C.cream}" ${st(1.8)} transform="rotate(${[-4,2,-2][i]} ${x+13} 41)"/><rect x="${x+3}" y="25" width="21" height="27" fill="${f}" transform="rotate(${[-4,2,-2][i]} ${x+13} 41)"/><circle cx="${x+13}" cy="35" r="5" fill="${C.sk}" ${st(1.2)}/><path d="M${x+8} 34a5 5 0 0 1 10 0" fill="${h}"/><path d="M${x+6} 52c0-8 3-10 7-10s7 2 7 10z" fill="${[C.br,C.navy,C.coral][i]}"/>`).join("")+`<path d="M8 76H92" ${st(2)}/>`+[20,50,80].map(x=>`<circle cx="${x}" cy="76" r="3.5" fill="${C.gold}" ${st(1.3)}/>`).join("")+arrow(84,76,94,76,C.k,2)+`<text x="20" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="${C.k}">1960</text><text x="50" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="${C.k}">1990</text><text x="80" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="${C.k}">2020</text>`),
+"generation gap":()=>W(C.mint, `<path d="M0 84H44L50 94L56 84H100V100H0z" fill="${C.tan}" ${st(2)}/>`+per(22,84,56,C.br,{hair:C.white,ar:[34,58]})+radio(26,58,.75)+per(78,84,52,C.coral,{long:true,al:[66,56]})+phone(62,48,.9)+`<path d="M50 20v54" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="4 5"/>`),
+"household":()=>W(C.sky, `<path d="M8 38L50 8L92 38z" fill="${C.roof}" ${st(2.2)}/><rect x="14" y="38" width="72" height="56" fill="${C.wall}" ${st(2.2)}/>`+[[22,44],[54,44],[22,70],[54,70]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="24" height="20" fill="${C.cream}" ${st(1.6)}/><circle cx="${x+12}" cy="${y+10}" r="5.5" fill="${C.sk}" ${st(1.3)}/><path d="M${x+6.5} ${y+9}a5.5 5.5 0 0 1 11 0c-3-2-8-2-11 0z" fill="${i===0?C.white:C.k}"/><path d="M${x+5} ${y+20}c0-4 3-5 7-5s7 1 7 5z" fill="${[C.navy,C.jade,C.coral,C.gold][i]}"/>`).join("")),
+"independent":()=>W(C.cream, `<rect x="66" y="30" width="26" height="62" fill="${C.jade}" ${st(2)}/><circle cx="71" cy="62" r="2" fill="${C.gold}"/>`+ground(92,C.tan)+`<rect x="22" y="52" width="14" height="22" rx="3" fill="${C.br}" ${st(1.8)}/>`+per(38,92,60,C.coral,{ar:[56,56]})+`<circle cx="60" cy="54" r="4" fill="none" stroke="${C.gold}" stroke-width="2.5"/><path d="M63 56l6 4M67 59l1 -2" stroke="${C.gold}" stroke-width="2.5" stroke-linecap="round"/>`),
+"independence":()=>W(C.sand, per(34,94,60,C.navy,{ar:[56,62]})+`<rect x="54" y="68" width="40" height="26" fill="${C.grey}" ${st(2)}/><circle cx="64" cy="80" r="3" fill="${C.k}"/><circle cx="84" cy="80" r="3" fill="${C.k}"/><ellipse cx="72" cy="64" rx="14" ry="4" fill="${C.k}"/><path d="M56 62l-6-4" ${st(2.5)}/><path d="M66 54q-3-5 0-10M74 54q-3-5 0-10M82 54q-3-5 0-10" stroke="${C.grey}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+"lifestyle":()=>W(C.mint, `<circle cx="50" cy="52" r="34" fill="none" stroke="${C.jade}" stroke-width="2" stroke-dasharray="4 4"/>`+per(50,74,38,C.coral,{long:true})+`<circle cx="18" cy="24" r="12" fill="${C.cream}" ${st(1.8)}/><path d="M10 24h16a8 8 0 0 1-16 0z" fill="${C.white}" ${st(1.4)}/><path d="M14 18l8-6" ${st(1.4)}/><circle cx="82" cy="24" r="12" fill="${C.cream}" ${st(1.8)}/><rect x="74" y="18" width="16" height="10" fill="${C.k}"/><rect x="72" y="28" width="20" height="2.5" fill="${C.grey}" ${st(1)}/><circle cx="50" cy="90" r="9" fill="${C.cream}" ${st(1.8)}/><circle cx="45" cy="92" r="3.2" fill="none" ${st(1.3)}/><circle cx="55" cy="92" r="3.2" fill="none" ${st(1.3)}/><path d="M45 92l4-5h4l2 5" fill="none" ${st(1.2)}/>`),
+"living condition":()=>W(C.sky, `<path d="M6 30L50 6L94 30z" fill="${C.roof}" ${st(2.2)}/><rect x="12" y="30" width="76" height="64" fill="${C.cream}" ${st(2.2)}/><path d="M12 30h76" ${st(2)}/>`+bulb(50,46,1)+`<path d="M22 64h14v6h-8v6" fill="none" stroke="${C.grey}" stroke-width="4" stroke-linecap="round"/><path d="M28 80v6M26 90v2" stroke="${C.blue}" stroke-width="3" stroke-linecap="round"/><g transform="translate(72 70)"><circle r="3" fill="${C.k}"/><ellipse cx="0" cy="-9" rx="4" ry="8" fill="${C.jade}" ${st(1.2)}/><ellipse cx="8" cy="5" rx="4" ry="8" fill="${C.jade}" ${st(1.2)} transform="rotate(120 0 0)"/><ellipse cx="-8" cy="5" rx="4" ry="8" fill="${C.jade}" ${st(1.2)} transform="rotate(240 0 0)"/><path d="M0 3v20" ${st(2)}/></g>`),
+"living standard":()=>W(C.cream, `<path d="M10 92H94M10 92V10" ${st(2.2)}/>`+[[18,14],[34,24],[50,36],[66,50]].map(([x,h])=>`<rect x="${x}" y="${92-h}" width="10" height="${h}" fill="${C.gold}" ${st(1.4)}/>`).join("")+arrow(16,72,74,22,C.red,3)+`<path d="M14 66l6-6 6 6z" fill="${C.tan}" ${st(1.2)}/><rect x="15.5" y="66" width="9" height="6" fill="${C.wall}" ${st(1.2)}/><path d="M76 20L88 10L100 20z" fill="${C.roof}" ${st(1.6)}/><rect x="78" y="20" width="20" height="24" fill="${C.jade}" ${st(1.6)}/><rect x="82" y="24" width="5" height="5" fill="${C.cream}"/><rect x="90" y="24" width="5" height="5" fill="${C.cream}"/><rect x="82" y="33" width="5" height="5" fill="${C.cream}"/><rect x="90" y="33" width="5" height="5" fill="${C.cream}"/>`),
+"memorise":()=>W(C.sand, per(34,96,62,C.navy,{ar:[52,66]})+book(48,56,16,C.red)+`<circle cx="44" cy="32" r="2.5" fill="${C.white}" ${st(1.2)}/><circle cx="52" cy="24" r="3.5" fill="${C.white}" ${st(1.2)}/><path d="M58 22a14 12 0 0 1 28 -6a12 12 0 0 1 4 22a14 12 0 0 1 -28 4a12 12 0 0 1 -4 -20z" fill="${C.white}" ${st(1.8)}/><path d="M66 24c0-6 8-8 10-4 4-3 9 1 7 6 4 2 2 8-2 8-1 4-7 5-9 2-4 2-8-1-7-5-3-1-3-6 1-7z" fill="${C.pink}" ${st(1.4)}/><path d="M74 22v12M68 28h12" stroke="${C.k}" stroke-width="1.2"/>`),
+"monk":()=>W(C.sand, `<path d="M4 34Q50 8 96 34L90 38Q50 18 10 38z" fill="${C.roof}" ${st(2)}/><path d="M4 34q-4-2-2-8M96 34q4-2 2-8" stroke="${C.roof}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="16" y="38" width="68" height="8" fill="${C.red}" ${st(1.6)}/>`+per(50,98,66,C.gold,{hair:"none"})+`<path d="M38 64L60 98" stroke="${C.br}" stroke-width="5"/><path d="M44 74l6 -6 6 6z" fill="${C.sk}" ${st(1.3)}/>`),
+"necessary":()=>W(C.mint, `<rect x="18" y="12" width="64" height="82" rx="4" fill="${C.cream}" ${st(2.2)}/><rect x="38" y="7" width="24" height="10" rx="3" fill="${C.br}" ${st(1.6)}/>`+[28,50,72].map((y,i)=>`<rect x="26" y="${y-6}" width="12" height="12" fill="#fff" ${st(1.6)}/>`+check(32,y,.9,C.jade)).join("")+`<path d="M52 22c0 6-4 8-4 11a4 4 0 0 0 8 0c0-3-4-5-4-11z" fill="${C.blue}" ${st(1.4)}/><path d="M46 50h16a8 7 0 0 1-16 0z" fill="${C.white}" ${st(1.4)}/>`+phone(50,64,.8)),
+"negative":()=>W(C.sky, cloud(38,34,1.4,C.grey)+`<path d="M22 42l-3 8M34 42l-3 8M46 42l-3 8" stroke="${C.blue}" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="76" r="18" fill="${C.white}" ${st(2)}/><circle cx="34" cy="72" r="2" fill="${C.k}"/><circle cx="46" cy="72" r="2" fill="${C.k}"/><path d="M33 84q7-6 14 0" fill="none" ${st(1.8)}/><circle cx="78" cy="68" r="14" fill="${C.red}" ${st(2)}/><path d="M70 68h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`+arrow(78,16,78,44,C.red,3.5)),
+"nuclear":()=>W(C.sky, apt(4,96,22,74)+apt(76,96,22,60)+`<rect x="26" y="34" width="50" height="62" fill="${C.cream}" ${st(2)}/><rect x="32" y="40" width="38" height="18" fill="${C.mint}" ${st(1.5)}/>`+per(36,96,40,C.navy)+per(51,96,28,C.gold)+per(66,96,40,C.coral,{long:true})),
+"opportunity":()=>W(C.cream, `<path d="M30 92L40 22H62L74 92z" fill="#FFE9A8" opacity=".9"/><rect x="36" y="14" width="30" height="78" fill="#FFF3C4" ${st(2.2)}/><path d="M36 14L18 20V96L36 92z" fill="${C.br}" ${st(2.2)}/><circle cx="23" cy="58" r="2" fill="${C.gold}"/><path d="M46 10l2-6M56 10l2-6M66 14l5-5" stroke="${C.gold}" stroke-width="2.5" stroke-linecap="round"/>`+per(78,96,40,C.jade,{al:[64,64]})+star(51,40,8)),
+"personal":()=>W(C.mint, `<rect x="22" y="14" width="52" height="74" rx="4" fill="${C.pink}" ${st(2.2)}/><path d="M30 14v74" ${st(1.6)}/>`+heart(52,40,1.4,C.red)+`<rect x="66" y="50" width="20" height="10" rx="2" fill="${C.br}" ${st(1.6)}/><rect x="72" y="44" width="16" height="22" rx="3" fill="${C.gold}" ${st(1.8)}/><path d="M76 44v-4a4 4 0 0 1 8 0v4" fill="none" ${st(1.8)}/><circle cx="80" cy="55" r="2" fill="${C.k}"/><rect x="36" y="64" width="30" height="8" fill="${C.cream}" ${st(1.2)}/><path d="M40 68h22" stroke="${C.k}" stroke-width="1.2"/>`),
+"popularity":()=>W(C.sand, `<rect x="30" y="16" width="40" height="72" rx="6" fill="${C.k}"/><rect x="34" y="24" width="32" height="56" fill="${C.cream}"/>`+heart(50,46,1.6)+`<rect x="38" y="62" width="24" height="8" rx="4" fill="${C.red}"/><text x="50" y="68.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7" fill="#fff">99K</text>`+heart(18,30,.8,C.coral)+heart(84,22,.9,C.red)+heart(86,56,.7,C.pink)+heart(14,64,.7,C.red)+star(82,84,6)+star(16,88,5)),
+"positive":()=>W(C.mint, `<circle cx="44" cy="54" r="30" fill="#FFE07A" ${st(2.2)}/><circle cx="34" cy="48" r="3" fill="${C.k}"/><circle cx="54" cy="48" r="3" fill="${C.k}"/><path d="M30 60q14 14 28 0" fill="none" ${st(2.2)}/>`+[0,45,90,135,180,225,270,315].map(a=>`<path d="M${f1(44+36*Math.cos(a*Math.PI/180))} ${f1(54+36*Math.sin(a*Math.PI/180))}L${f1(44+42*Math.cos(a*Math.PI/180))} ${f1(54+42*Math.sin(a*Math.PI/180))}" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>`).join("")+`<circle cx="82" cy="20" r="13" fill="${C.jade}" ${st(2)}/><path d="M82 13v14M75 20h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+"privacy":()=>W(C.sand, `<rect x="26" y="8" width="48" height="88" fill="${C.br}" ${st(2.2)}/><rect x="32" y="16" width="36" height="30" fill="none" stroke="${C.roof}" stroke-width="2"/><rect x="32" y="54" width="36" height="34" fill="none" stroke="${C.roof}" stroke-width="2"/><circle cx="66" cy="54" r="3" fill="${C.gold}" ${st(1.2)}/><path d="M50 22L38 40M50 22L62 40" stroke="${C.k}" stroke-width="1.4"/><rect x="32" y="38" width="36" height="24" rx="3" fill="${C.cream}" ${st(1.8)}/><rect x="44" y="46" width="12" height="10" rx="2" fill="${C.red}" ${st(1.4)}/><path d="M47 46v-3a3 3 0 0 1 6 0v3" fill="none" ${st(1.4)}/><path d="M36 60h28" stroke="${C.k}" stroke-width="1"/>`),
+"reflect":()=>W(C.sky, `<path d="M0 54H100V100H0z" fill="${C.blue}"/><path d="M4 54C8 24 18 14 24 54M30 54C34 30 46 20 50 54M56 54C60 34 70 26 76 54M80 54C84 38 92 34 96 54" fill="${C.leaf}" ${st(2)}/><path d="M4 54C8 84 18 94 24 54M30 54C34 78 46 88 50 54M56 54C60 74 70 82 76 54M80 54C84 70 92 74 96 54" fill="${C.leaf}" opacity=".45"/><path d="M0 54H100" ${st(2)}/><path d="M12 66h14M40 74h20M70 64h16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="84" cy="16" r="7" fill="#FFE07A" ${st(1.4)}/><circle cx="84" cy="92" r="7" fill="#FFE07A" opacity=".5"/>`),
+"replace":()=>W(C.cream, letter(6,40,32)+`<path d="M8 72l28 -36" stroke="${C.red}" stroke-width="3" opacity=".75"/>`+arrow(42,52,58,52,C.red,3.5)+`<rect x="62" y="22" width="30" height="56" rx="5" fill="${C.k}"/><rect x="65" y="28" width="24" height="42" fill="${C.blue}"/><rect x="68" y="38" width="18" height="12" rx="2" fill="${C.cream}" ${st(1.2)}/><path d="M68 38l9 7 9-7" fill="none" ${st(1.2)}/>`+check(78,60,.8,C.jade)),
+"trend":()=>W(C.mint, `<path d="M12 90H92M12 90V12" ${st(2.2)}/><path d="M16 80L32 68L44 74L60 50L72 56L86 26" fill="none" stroke="${C.red}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`+arrow(78,36,88,22,C.red,3.5)+[[32,68],[44,74],[60,50],[72,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${C.cream}" ${st(1.4)}/>`).join("")+`<text x="34" y="34" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="${C.jade}">#</text>`),
+"various":()=>W(C.cream, `<path d="M4 76H96" ${st(2.5)}/><path d="M8 76L14 56H26L32 76z" fill="${C.tan}" ${st(1.8)}/><path d="M20 56L20 46" ${st(1.4)}/><path d="M10 56L20 42L30 56z" fill="${C.wall}" ${st(1.6)}/><path d="M38 76V60a9 9 0 0 1 18 0v16z" fill="${C.jade}" ${st(1.8)}/><path d="M36 76h22" stroke="${C.k}" stroke-width="3"/><path d="M62 76c0-12 6-16 12-16s12 4 12 16z" fill="${C.red}" ${st(1.8)}/><path d="M60 76h30" ${st(2)}/><circle cx="74" cy="58" r="3" fill="${C.gold}" ${st(1.2)}/>`+[[16,26,C.coral],[34,20,C.gold],[52,26,C.purple],[70,20,C.jade],[86,26,C.blue]].map(([x,y,c],i)=>[`<circle cx="${x}" cy="${y}" r="7" fill="${c}" ${st(1.6)}/>`,`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="${c}" ${st(1.6)}/>`,`<path d="M${x} ${y-8}L${x+8} ${y+6}H${x-8}z" fill="${c}" ${st(1.6)}/>`][i%3]).join("")),
+"variety":()=>W(C.sand, `<rect x="6" y="8" width="88" height="86" fill="${C.cream}" ${st(2.2)}/><path d="M6 36H94M6 64H94" ${st(2.2)}/>`+[[12,C.red,"c"],[28,C.gold,"r"],[44,C.leaf,"c"],[60,C.blue,"b"],[76,C.purple,"c"]].map(([x,c,t])=>t==="c"?`<circle cx="${x+6}" cy="28" r="6" fill="${c}" ${st(1.4)}/>`:t==="r"?`<rect x="${x}" y="16" width="12" height="18" fill="${c}" ${st(1.4)}/>`:`<path d="M${x+2} 34V20h8v14z" fill="${c}" ${st(1.4)}/><rect x="${x+4}" y="14" width="4" height="6" fill="${C.k}"/>`).join("")+[[10,C.coral],[24,C.jade],[40,C.gold],[56,C.pink],[72,C.leaf]].map(([x,c],i)=>`<rect x="${x}" y="${44+(i%2)*4}" width="${12+(i%3)*2}" height="${18-(i%2)*4}" rx="2" fill="${c}" ${st(1.4)}/>`).join("")+[[16,"#FFE07A"],[34,C.red],[52,C.leaf],[70,C.coral],[86,C.purple]].map(([x,c])=>`<ellipse cx="${x}" cy="84" rx="7" ry="6" fill="${c}" ${st(1.4)}/>`).join("")),
+"vary":()=>W(C.sky, `<path d="M6 54C16 20 26 20 36 54S56 88 66 54 86 20 96 54" fill="none" stroke="${C.jade}" stroke-width="4" stroke-linecap="round"/>`+arrow(20,70,20,44,C.red,3)+arrow(50,40,50,66,C.red,3)+arrow(80,70,80,44,C.red,3)+`<rect x="44" y="6" width="12" height="28" rx="6" fill="${C.cream}" ${st(1.8)}/><circle cx="50" cy="34" r="6" fill="${C.red}" ${st(1.8)}/><rect x="48" y="16" width="4" height="16" fill="${C.red}"/><path d="M6 90H96" ${st(2)}/>`),
+"western":()=>W(C.cream, `<circle cx="38" cy="54" r="22" fill="${C.white}" ${st(2.2)}/><path d="M38 34L42 54L38 74L34 54z" fill="${C.grey}" ${st(1.4)}/><path d="M18 54L38 50L58 54L38 58z" fill="${C.grey}" ${st(1.4)}/><path d="M18 54L38 50L38 58z" fill="${C.red}" ${st(1.4)}/><circle cx="14" cy="22" r="10" fill="${C.red}" ${st(1.8)}/><text x="14" y="27" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="13" fill="#fff">W</text>`+arrow(20,30,26,38,C.red,2.5)+`<path d="M66 58a14 10 0 0 1 28 0z" fill="${C.gold}" ${st(1.8)}/><path d="M64 62h32" stroke="${C.leaf}" stroke-width="4" stroke-linecap="round"/><rect x="65" y="64" width="30" height="6" rx="2" fill="${C.br}" ${st(1.4)}/><path d="M66 74h28a3 3 0 0 1 0 6H66a3 3 0 0 1 0-6z" fill="${C.gold}" ${st(1.6)}/>`),
+"depend on sb/sth":()=>W(C.mint, ground(92,C.tan)+per(36,92,70,C.jade,{ar:[54,66]})+per(66,92,40,C.gold,{al:[55,67]})+heart(50,20,1.1)),
+"pursue one's own interest":()=>W(C.sky, `<path d="M0 92Q40 70 64 40T96 14" fill="none" stroke="${C.tan}" stroke-width="10" stroke-linecap="round"/>`+star(90,14,9)+per(34,94,56,C.coral,{al:[22,70],ar:[50,62]})+`<ellipse cx="32" cy="74" rx="10" ry="8" fill="${C.br}" ${st(1.6)} transform="rotate(-30 32 74)"/><path d="M38 70L58 52" stroke="${C.br}" stroke-width="4" stroke-linecap="round"/><path d="M60 26v-10l8-2v10M60 26a3 2.5 0 1 1 0-.1M68 24a3 2.5 0 1 1 0-.1" fill="${C.k}" ${st(1.5)}/><path d="M74 46v-9M74 46a3 2.5 0 1 1 0-.1" fill="${C.k}" ${st(1.5)}/>`),
+"go abroad":()=>W(C.sky, globe(50,62,30)+`<circle cx="62" cy="56" r="3.5" fill="${C.red}" ${st(1.3)}/><path d="M62 56C60 30 40 20 20 22" fill="none" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="4 4"/>`+plane(16,22,1.2,-160)),
+"study abroad":()=>W(C.cream, `<path d="M58 16Q80 6 94 20" fill="none" stroke="${C.red}" stroke-width="2" stroke-dasharray="3 4"/>`+plane(90,18,1,20)+ground(92,C.tan)+per(36,92,64,C.navy,{cap:true,ar:[56,66]})+`<rect x="54" y="62" width="26" height="30" rx="3" fill="${C.red}" ${st(2)}/><path d="M62 62v-6h10v6" fill="none" ${st(1.8)}/><path d="M54 74h26" stroke="${C.cream}" stroke-width="2"/>`+book(14,58,10,C.gold)),
+"take notes":()=>W(C.sand, `<path d="M10 24H48V88H10zM52 24H90V88H52z" fill="${C.cream}" ${st(2.2)}/><path d="M50 24V88" ${st(2)}/>`+[36,46,56,66,76].map(y=>`<path d="M16 ${y}H42" stroke="${C.navy}" stroke-width="2" stroke-linecap="round"/>`).join("")+[36,46,56].map((y,i)=>`<path d="M58 ${y}H${[84,78,70][i]}" stroke="${C.navy}" stroke-width="2" stroke-linecap="round"/>`).join("")+`<path d="M70 68L90 46L96 52L76 74L68 76z" fill="${C.gold}" ${st(1.8)}/><path d="M70 68l6 6" ${st(1.4)}/>`),
+"give up":()=>W(C.sky, ground(92,C.tan)+per(38,92,52,C.grey,{mood:"sad",ar:[58,56]})+`<path d="M60 20V62" ${st(3)}/><path d="M60 22C70 16 80 30 92 22V44C80 52 70 38 60 44z" fill="#fff" ${st(2)}/>`+cloud(22,22,.9,C.white)),
+"play an important role/part in sth":()=>W(C.k, `<path d="M0 0H22Q14 50 22 100H0zM100 0H78Q86 50 78 100H100z" fill="${C.red}" ${st(1.6)}/><path d="M50 0L24 88H76z" fill="#FFF3C4" opacity=".55"/><ellipse cx="50" cy="90" rx="28" ry="6" fill="#FFF3C4" opacity=".8"/>`+per(50,90,52,C.jade,{ar:[66,40]})+star(68,30,9)),
+"provide sb with sth":()=>W(C.mint, ground(92,C.tan)+per(26,92,66,C.navy,{hair:C.white,ar:[46,62]})+per(76,92,46,C.gold,{al:[60,64]})+book(46,54,14,C.red)+arrow(40,40,62,40,C.jade,3)),
+"provide sth to/for sb":()=>W(C.sky, `<rect x="10" y="18" width="26" height="22" rx="3" fill="${C.blue}" ${st(2)}/><path d="M14 40L12 62M32 40L34 62M12 62H34" ${st(2)}/><path d="M34 52H70V64M34 52" fill="none" stroke="${C.grey}" stroke-width="5" stroke-linecap="round"/><path d="M70 64V70" stroke="${C.grey}" stroke-width="5"/>`+oldHouse(56,92,28)+`<path d="M78 70c0 4-3 5-3 7a3 3 0 0 0 6 0c0-2-3-3-3-7z" fill="${C.blue}" ${st(1.2)}/>`+ground(92,C.leaf)+arrow(40,48,60,48,C.red,2.5))
+};
+function ill(i){ const f = ILL[WORDS[i].w]; return f ? f() : ""; }
+
+const N = WORDS.length;
+const POS = {n:"danh từ",adj:"tính từ",v:"động từ",adv:"trạng từ","phr v":"cụm động từ","n/v":"danh từ / động từ",np:"cụm danh từ",phrase:"cụm từ"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function hl(ex, w, cls){
+  const words = w.split(" ");
+  const stems = words.map(x => x.replace(/[-]/g,"[- ]?").replace(/(e|y)$/,"").replace(/s$/,""));
+  const re = new RegExp("\\b(" + stems.map(s => s + "\\w*").join("\\s+(?:\\w+\\s+)?") + ")", "i");
+  return esc(ex).replace(re, `<b${cls?` class="${cls}"`:""}>$1</b>`);
+}
+
+/* ---------- Routing ---------- */
+let view = "home";
+function show(v){ view = v; ["home","flash","quiz"].forEach(id => $(id).hidden = id !== v); window.scrollTo(0,0); }
+function go(v){
+  const h = v === "flash" ? "flashcard" : v === "quiz" ? "quiz" : "home";
+  show(v);
+  try { if (location.hash.slice(1) !== h) location.hash = h; } catch(e){}
+}
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  const v = h === "flashcard" ? "flash" : h === "quiz" ? "quiz" : "home";
+  if (v === view) return;
+  if (v === "flash") startFlash();
+  if (v === "quiz") openQuiz();
+  show(v);
+});
+document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => { try{speechSynthesis.cancel()}catch(e){} go("home"); }));
+$("go-flash").onclick = () => { startFlash(); go("flash"); };
+$("go-quiz").onclick = () => { openQuiz(); go("quiz"); };
+document.querySelectorAll(".snap").forEach(s => s.addEventListener("click", () => {
+  const i = WORDS.findIndex(x => x.w === s.dataset.w); setDeck("all"); startFlash(null, i); go("flash");
+}));
+$("all-words").innerHTML = WORDS.map((x,i) => `<button class="tile${x.ph?" ph":""}" data-i="${i}" aria-label="Mở thẻ ${esc(x.w)}">${ill(i)}<b>${esc(x.w)}</b></button>`).join("");
+$("all-words").addEventListener("click", e => { const b = e.target.closest(".tile"); if (!b) return; setDeck("all"); startFlash(null, +b.dataset.i); go("flash"); });
+
+/* ---------- Flashcards ---------- */
+let deck = [], pos = 0, deckKind = "all";
+const status = {};
+const baseDeck = () => WORDS.map((_,i)=>i).filter(i => deckKind === "all" || (deckKind === "phrase" ? WORDS[i].ph : !WORDS[i].ph));
+function setDeck(k){
+  deckKind = k;
+  ["all","word","phrase"].forEach(x => $("set-"+x).setAttribute("aria-pressed", x === k));
+}
+function startFlash(indices, startAt){
+  deck = indices && indices.length ? indices.slice() : baseDeck();
+  pos = 0;
+  if (startAt != null){ const k = deck.indexOf(startAt); if (k >= 0) pos = k; }
+  $("fc-play").hidden = false; $("fc-done").hidden = true;
+  render();
+}
+function unflip(){ const c = $("card"); c.classList.add("noanim"); c.classList.remove("flipped"); void c.offsetWidth; c.classList.remove("noanim"); }
+function render(){
+  unflip();
+  const i = deck[pos], x = WORDS[i];
+  $("f-pos").textContent = `(${x.pos}) ${POS[x.pos] || ""}`;
+  $("f-num").textContent = "Thẻ số " + pad(i+1);
+  $("b-num").textContent = "Thẻ số " + pad(i+1);
+  $("f-pic").innerHTML = ill(i);
+  $("f-word").textContent = x.w;
+  $("f-ipa").textContent = x.ipa;
+  $("b-word").textContent = x.w + "  " + x.ipa;
+  $("b-mean").textContent = x.vi;
+  $("b-ex").innerHTML = hl(x.ex, x.hw || x.w);
+  $("b-exvi").textContent = x.exVi;
+  $("b-tip").textContent = x.tip;
+  const s = status[i];
+  $("f-status").innerHTML = s ? `<span class="status ${s}">${s==="known"?"Đã nhớ":"Chưa nhớ"}</span>` : "";
+  $("fc-counter").textContent = `${pos+1} / ${deck.length}`;
+  const pct = deck.length > 1 ? pos/(deck.length-1) : 1;
+  $("fc-pin").style.left = `calc((100% - 20px) * ${pct})`;
+  $("fc-fill").style.width = `calc((100% - 20px) * ${pct})`;
+  $("fc-prev").disabled = pos === 0;
+  $("fc-next").textContent = pos === deck.length-1 ? "Hoàn thành →" : "Thẻ sau →";
+}
+function flip(){ $("card").classList.toggle("flipped"); }
+function next(){ if (pos < deck.length-1){ pos++; render(); } else finish(); }
+function prev(){ if (pos > 0){ pos--; render(); } }
+function mark(s){ status[deck[pos]] = s; next(); }
+function finish(){
+  const k = deck.filter(i=>status[i]==="known").length, l = deck.filter(i=>status[i]==="learning").length, n = deck.length-k-l;
+  $("st-known").textContent = k; $("st-learn").textContent = l; $("st-none").textContent = n;
+  $("fc-done-msg").textContent = l + n === 0
+    ? `Tuyệt vời! Bạn đã nhớ cả ${deck.length} thẻ. Thử sức với bài kiểm tra nhé.`
+    : `Bạn đã xem ${deck.length} thẻ. Ôn lại những thẻ chưa nhớ rồi làm bài kiểm tra nhé.`;
+  $("fc-review").hidden = l + n === 0;
+  $("fc-play").hidden = true; $("fc-done").hidden = false; window.scrollTo(0,0);
+}
+["all","word","phrase"].forEach(k => $("set-"+k).onclick = () => { setDeck(k); startFlash(); });
+$("card").addEventListener("click", flip);
+$("card").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); flip(); } });
+$("fc-flip").onclick = flip; $("fc-next").onclick = next; $("fc-prev").onclick = prev;
+$("fc-know").onclick = () => mark("known"); $("fc-again").onclick = () => mark("learning");
+$("fc-shuffle").onclick = () => { deck = shuffle(deck); pos = 0; render(); };
+$("fc-finish").onclick = finish;
+$("fc-restart").onclick = () => startFlash();
+$("fc-review").onclick = () => startFlash(deck.filter(i=>status[i]!=="known"));
+$("fc-to-quiz").onclick = () => { openQuiz(); go("quiz"); };
+document.addEventListener("keydown", e => {
+  const tag = e.target.tagName;
+  if (view !== "flash" || $("fc-play").hidden || /INPUT|TEXTAREA/.test(tag)) return;
+  if (e.key === " " && tag === "BUTTON") return;
+  if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+  else if (e.key === " "){ e.preventDefault(); flip(); }
+});
+let tx = null;
+$("card").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+$("card").addEventListener("touchend", e => {
+  if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 60){ e.preventDefault(); dx < 0 ? next() : prev(); }
+});
+if (!("speechSynthesis" in window)) $("f-speak").hidden = true;
+$("f-speak").addEventListener("click", e => {
+  e.stopPropagation();
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(WORDS[deck[pos]].w); u.lang = "en-GB"; u.rate = .85; speechSynthesis.speak(u); } catch(err){}
+});
+
+/* ---------- Quiz ---------- */
+const norm = s => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+const strip = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+const has = (hay, n) => (" "+hay+" ").includes(" "+n+" ");
+const NEG = /(^| )(không|chẳng|bất|ko|khong|chang|bat|vô|vo)( |$)/;
+function lev(a,b){
+  const m=a.length,n=b.length; if (Math.abs(m-n)>2) return 9;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}
+  return p[n];
+}
+function grade(input, x){
+  const raw = input.trim(); if (!raw) return "blank";
+  const accepts = [...x.vi.split(","), ...x.acc].map(norm).filter(Boolean);
+  const parts = raw.split(/[,;\/]|\bhoặc\b/).map(norm).filter(Boolean);
+  let nodiac = false;
+  for (const p of parts){
+    for (const a of accepts){
+      const negOK = !(NEG.test(p) && !NEG.test(a));
+      if (p === a) return "ok";
+      if (negOK && has(p,a) && p.split(" ").length <= a.split(" ").length + 3) return "ok";
+      if (a.length >= 5 && lev(p,a) <= (a.length >= 10 ? 2 : 1)) return "ok";
+      if (p === strip(p)){
+        const sa = strip(a);
+        if (p === sa || (negOK && a.includes(" ") && has(p, sa))) nodiac = true;
+      }
+    }
+  }
+  return nodiac ? "nodiac" : "bad";
+}
+
+let submitted = false, built = false, wrong = [];
+function itemHTML(x,i){
+  return `<li class="q" id="q${i}">
+      <div class="q-head">
+        <span class="q-pic" aria-hidden="true">${ill(i)}</span>
+        <div style="min-width:0"><div class="q-word">${esc(x.w)}</div><div class="q-meta">${esc(x.ipa)} · (${esc(x.pos)})</div></div>
+        <span class="no">${pad(i+1)}</span>
+      </div>
+      <input id="a${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nghĩa tiếng Việt là..." aria-label="Nghĩa của ${esc(x.w)}">
+      <div class="exp" id="e${i}" hidden></div>
+    </li>`;
+}
+function buildQuiz(){
+  $("q-list-w").innerHTML = WORDS.map((x,i) => x.ph ? "" : itemHTML(x,i)).join("");
+  $("q-list-p").innerHTML = WORDS.map((x,i) => x.ph ? itemHTML(x,i) : "").join("");
+  WORDS.forEach((_,i) => {
+    const inp = $("a"+i);
+    inp.addEventListener("input", updateCount);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); const n = $("a"+(i+1)); n ? n.focus() : $("q-submit").focus(); } });
+  });
+  built = true;
+}
+function updateCount(){
+  const n = WORDS.filter((_,i)=>$("a"+i).value.trim()).length;
+  $("q-count").textContent = `Đã điền ${n}/${N}`;
+  $("q-bar").style.width = (n/N*100) + "%";
+  $("q-confirm").hidden = true; if (!submitted) $("q-submit").hidden = false;
+  return n;
+}
+function openQuiz(){ if (!built || submitted) resetQuiz(); }
+function resetQuiz(){
+  submitted = false; wrong = []; buildQuiz(); updateCount();
+  $("q-score").hidden = true; $("q-intro").hidden = false;
+  $("q-submit").hidden = false; $("q-confirm").hidden = true;
+}
+$("q-submit").onclick = () => {
+  if (submitted) return;
+  const n = updateCount();
+  if (n < N){
+    $("q-confirm-msg").textContent = `Còn ${N-n} ô trống. Bạn vẫn muốn nộp bài?`;
+    $("q-confirm").hidden = false; $("q-submit").hidden = true; return;
+  }
+  submit();
+};
+$("q-keep").onclick = () => {
+  $("q-confirm").hidden = true; $("q-submit").hidden = false;
+  const first = WORDS.findIndex((_,i)=>!$("a"+i).value.trim());
+  if (first >= 0){ $("a"+first).focus(); $("q"+first).scrollIntoView({block:"center",behavior:"smooth"}); }
+};
+$("q-submit-anyway").onclick = submit;
+function submit(){
+  submitted = true; wrong = []; let score = 0;
+  WORDS.forEach((x,i) => {
+    const inp = $("a"+i), r = grade(inp.value, x), q = $("q"+i), e = $("e"+i);
+    inp.disabled = true;
+    const ok = r === "ok" || r === "nodiac";
+    if (ok) score++; else wrong.push(i);
+    q.classList.remove("ok","bad"); q.classList.add(ok ? "ok" : "bad");
+    const verdict = r==="ok" ? "Đúng rồi" : r==="nodiac" ? "Đúng (lần sau nhớ gõ dấu nhé)" : r==="blank" ? "Bỏ trống" : "Chưa đúng";
+    e.innerHTML = `<span class="verdict">${verdict}</span>
+      <p class="ans">Đáp án: ${esc(x.vi)}</p>
+      <p><strong>Giải thích:</strong> ${esc(x.tip)}</p>
+      <p class="ex">${hl(x.ex, x.hw || x.w, "hl")}<i>${esc(x.exVi)}</i></p>`;
+    e.hidden = false;
+  });
+  const pct = score/N;
+  const g = pct >= .9 ? "Xuất sắc" : pct >= .75 ? "Giỏi" : pct >= .5 ? "Khá" : "Cần ôn thêm";
+  $("q-pts").textContent = `${score}/${N}`;
+  $("q-grade").textContent = g;
+  $("q-title").textContent = pct >= .9 ? "Xuất sắc! Bạn nắm rất chắc từ vựng Unit 6." : pct >= .75 ? "Rất tốt! Chỉ còn vài từ cần ôn lại." : pct >= .5 ? "Khá ổn! Ôn thêm những từ sai nhé." : "Đừng lo, cùng ôn lại rồi thử lần nữa!";
+  $("q-msg").textContent = wrong.length ? `Bạn làm đúng ${score} trên ${N} câu, còn ${wrong.length} câu cần ôn. Đáp án và giải thích nằm ngay dưới từng ô.` : `Bạn trả lời đúng cả ${N} câu. Quá tuyệt!`;
+  $("q-review").hidden = !wrong.length;
+  $("flt-bad").disabled = !wrong.length;
+  setFilter(false);
+  $("q-score").hidden = false; $("q-intro").hidden = true;
+  $("q-confirm").hidden = true; $("q-submit").hidden = true;
+  $("q-count").textContent = `Kết quả: đúng ${score}/${N}`;
+  $("q-bar").style.width = (pct*100) + "%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function setFilter(onlyBad){
+  $("flt-all").setAttribute("aria-pressed", !onlyBad); $("flt-bad").setAttribute("aria-pressed", onlyBad);
+  WORDS.forEach((_,i)=> $("q"+i).hidden = onlyBad && !wrong.includes(i));
+}
+$("flt-all").onclick = () => setFilter(false);
+$("flt-bad").onclick = () => setFilter(true);
+$("q-retry").onclick = () => { resetQuiz(); window.scrollTo(0,0); };
+$("q-review").onclick = () => { setDeck("all"); startFlash(wrong); go("flash"); };
+
+
+/* ---------- Then & Now slider ---------- */
+(function(){
+  const c = $("compare"), r = $("cmp");
+  const set = v => c.style.setProperty("--x", v + "%");
+  r.addEventListener("input", () => set(r.value));
+  set(r.value);
+})();
+
+/* ---------- Initial route ---------- */
+(function(){
+  let h = ""; try { h = location.hash.slice(1); } catch(e){}
+  if (h === "flashcard"){ startFlash(); show("flash"); }
+  else if (h === "quiz"){ openQuiz(); show("quiz"); }
+  else show("home");
+})();
+</script>
+
+</body></html>
